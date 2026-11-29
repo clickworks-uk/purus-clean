@@ -5,41 +5,48 @@ West Midlands. Single page, instant quote estimator, no backend. Follows the
 supplied brand kit (black and white, Montserrat); all prices come from the
 Purus Clean price sheet.
 
-## Brand
+## Design
 
-The site follows the supplied brand kit, kept in `docs/brand-guidelines.md`.
+Dark editorial theme with the brand kit's logo artwork.
 
-| | Rule |
+| | Value |
 | --- | --- |
-| Colour | Black `#000000` and white `#FFFFFF` **only** — no accent, tints or gradients |
-| Hierarchy | Alternating solid black and solid white sections, plus space |
-| Type | Montserrat **500** headings, labels, buttons · **300** body |
-| Light weight | Never below 14px; small white-on-black uses 500 |
-| Logo | Supplied artwork in `public/brand`, placed never retyped |
-| Minimum widths | Primary 180px · wordmark 120px · icon 32px |
-| Clear space | The height of the capital P on every side |
-| Imagery | Black and white only; copy never sits on a photo without a solid panel |
-| Voice | Plain, direct, UK English, sentence-case headings |
+| Background | `#09090B`, raised panels `#0E0E11` |
+| Accent | `#C2A470` champagne — labels and rules only, used sparingly |
+| Text | `#F2F2F2` body, `#FFFFFF` headings, `#94949E` secondary |
+| Type | Manrope — headings 300 with `-0.025em`, eyebrows 12px `0.2em` caps |
+| Buttons | Square, 1px outline, uppercase, `0.2em` tracking |
 
-Tokens live in `@theme` in `src/index.css`. `Logo.tsx` places the artwork and
-clamps to the kit's minimum widths. Photographs carry `.photo-bw`
-(`grayscale(1)`), and hero and band copy sits in a solid black block rather
-than on a scrim.
+Tokens live in `@theme` in `src/index.css`.
 
-**One documented departure:** hairline rules and field underlines use the
-opposite colour at low alpha, so a 1px divider reads as a divider. All text
-and all area fills stay pure `#000` / `#FFF`.
+**Logo:** the supplied artwork from the brand kit, in `public/brand`, placed by
+`Logo.tsx` and never retyped. It clamps to the kit's minimum widths (primary
+180px, wordmark 120px, icon 32px). The icon is the favicon. The kit itself is
+kept at `docs/brand-guidelines.md`.
+
+> **Note:** the kit specifies black and white only with Montserrat. This build
+> deliberately uses the darker champagne theme instead, at the client's
+> request. The logo rules are still followed. If the kit is ever enforced, the
+> palette and font swap is contained to `src/index.css` plus the accent
+> utilities.
+
+The page is deliberately image-led: a photograph is never more than one
+section away (hero, a five-tile bento of services, two full-bleed bands and a
+six-image gallery), and body copy is kept short and scannable.
 
 > **Naming caution:** do not add a theme colour whose name collides with a
 > built-in utility (e.g. `--color-base` makes `text-base` a *colour* rather
 > than a font size). That exact collision caused a bug during the build.
+
+**Contrast:** keep secondary text at `text-muted` or above. Alpha utilities at
+or below `text-fg/45` fall under WCAG AA on this background.
 
 ## Stack
 
 - Vite + React 19 + TypeScript (strict)
 - Tailwind CSS v4 (`@theme` tokens in `src/index.css`)
 - `lucide-react` icons, `framer-motion` scroll reveals
-- Montserrat (500 / 300) via Google Fonts
+- Manrope via Google Fonts
 
 ## Run
 
@@ -85,7 +92,7 @@ in `src/lib/content.ts` (package cards and the starting-price table).
 ```
 src/
   lib/pricing.ts      quote engine — all rates and the pricing rules
-  lib/content.ts      packages, price table, process, FAQs, reviews
+  lib/content.ts      service tiles, gallery, packages, price table, FAQs
   components/
     Hero.tsx          full-screen bleed hero
     Showcase.tsx      reusable 80vh full-bleed band

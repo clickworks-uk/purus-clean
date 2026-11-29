@@ -1,14 +1,14 @@
 import { useCallback, useState } from 'react';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
-import Statement from './components/Statement';
+import ServiceTiles from './components/ServiceTiles';
 import Showcase from './components/Showcase';
-import ServicesOverview from './components/ServicesOverview';
+import Gallery from './components/Gallery';
 import Packages from './components/Packages';
 import Estimator from './components/Estimator';
+import Credentials from './components/Credentials';
 import About from './components/About';
 import Process from './components/Process';
-import Credentials from './components/Credentials';
 import Faq from './components/Faq';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -18,7 +18,6 @@ const img = (id: string) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=2000&q=78`;
 
 export default function App() {
-  /** Service chosen elsewhere on the page; the nonce re-triggers repeats. */
   const [preset, setPreset] = useState<{ id: ServiceId; nonce: number } | null>(
     null,
   );
@@ -32,37 +31,40 @@ export default function App() {
     <>
       <a
         href="#services"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[60] focus:bg-paper focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[60] focus:border focus:border-accent focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:text-accent"
       >
         Skip to content
       </a>
 
       <Nav />
 
-      {/* Sections alternate solid black and solid white, per the brand kit. */}
+      {/*
+        Imagery-led order: a photograph is never more than one section away,
+        and the long prose blocks were cut back to short, scannable copy.
+      */}
       <main>
         <Hero />
-        <Statement />
+        <ServiceTiles onSelect={selectService} />
 
         <Showcase
-          image={img('photo-1502005229762-cf1b2da7c5d6')}
-          alt="A tidy, well-kept living room"
-          eyebrow="Residential cleaning"
-          title="Homes that stay effortlessly immaculate"
-          body="Regular domestic cleaning from £20 an hour, per cleaner. Floors, dusting, kitchen, bathroom and bins, to a checklist you set once and can change at any time."
+          image={img('photo-1618220179428-22790b461013')}
+          alt="A warm, immaculately kept living room"
+          eyebrow="Homes"
+          title="Homes that stay immaculate"
+          body="Regular cleaning from £20 an hour, per cleaner, to a checklist you set once."
           ctaLabel="See prices"
           ctaHref="#prices"
           side="left"
         />
 
-        <ServicesOverview onSelect={selectService} />
+        <Gallery />
 
         <Showcase
-          image={img('photo-1524758631624-e2822e304c36')}
-          alt="An open-plan office interior"
-          eyebrow="Commercial and office"
-          title="Workspaces ready before you arrive"
-          body="Offices, retail units and studios cleaned around your hours on weekly or monthly contract packages, from £20 to £30+ per cleaner, per hour."
+          image={img('photo-1497366811353-6870744d04b2')}
+          alt="A modern, empty meeting room"
+          eyebrow="Workplaces"
+          title="Ready before you arrive"
+          body="Offices and retail cleaned around your hours, on weekly or monthly contracts."
           ctaLabel="Discuss a contract"
           ctaHref="#contact"
           side="right"
@@ -70,9 +72,9 @@ export default function App() {
 
         <Packages onSelect={selectService} />
         <Estimator preset={preset} />
+        <Credentials />
         <About />
         <Process />
-        <Credentials />
         <Faq />
         <Contact />
       </main>

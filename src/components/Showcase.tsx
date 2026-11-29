@@ -9,14 +9,10 @@ interface Props {
   body: string;
   ctaLabel: string;
   ctaHref: string;
-  /** Which side the solid panel sits on. */
   side?: 'left' | 'right';
 }
 
-/**
- * Full-bleed greyscale photograph with the copy in a solid black panel —
- * the kit's rule for text over imagery.
- */
+/** Full-bleed photograph with a short overlay. Image does the talking. */
 export default function Showcase({
   id,
   image,
@@ -29,24 +25,32 @@ export default function Showcase({
   side = 'left',
 }: Props) {
   return (
-    <section
-      id={id}
-      className="relative w-full overflow-hidden bg-ink"
-    >
-      <img src={image} alt={alt} className="photo-bw absolute inset-0 h-full w-full object-cover" loading="lazy" />
+    <section id={id} className="relative w-full overflow-hidden">
+      <img src={image} alt={alt} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+      <div aria-hidden className="absolute inset-0 bg-ink/50" />
+      <div
+        aria-hidden
+        className={`absolute inset-0 ${
+          side === 'right'
+            ? 'bg-gradient-to-l from-ink via-ink/70 to-transparent'
+            : 'bg-gradient-to-r from-ink via-ink/70 to-transparent'
+        }`}
+      />
 
       <div
-        className={`relative mx-auto flex min-h-[80vh] w-full max-w-[1400px] items-center px-6 py-24 sm:px-10 ${
+        className={`relative mx-auto flex min-h-[72vh] w-full max-w-[1400px] items-center px-6 py-24 sm:px-10 ${
           side === 'right' ? 'justify-end' : ''
         }`}
       >
-        <Reveal className="w-full max-w-xl bg-ink px-8 py-12 sm:px-12">
+        <Reveal className="max-w-md">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-6 text-[1.75rem] sm:text-[2.25rem] lg:text-[2.625rem]">
+          <h2 className="mt-5 text-[1.875rem] sm:text-[2.5rem] lg:text-[2.875rem]">
             {title}
           </h2>
-          <p className="body-copy mt-6">{body}</p>
-          <a href={ctaHref} className="btn btn-ghost-ink mt-9">
+          <p className="mt-5 text-[0.9375rem] font-light leading-relaxed text-fg/80">
+            {body}
+          </p>
+          <a href={ctaHref} className="btn-ghost mt-8">
             {ctaLabel}
           </a>
         </Reveal>

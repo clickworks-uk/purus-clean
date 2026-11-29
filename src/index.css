@@ -1,32 +1,29 @@
 @import 'tailwindcss';
 
 /*
- * Purus Clean — tokens from the supplied brand kit (docs/brand-guidelines.md).
+ * Purus Clean — dark editorial theme.
  *
- *   Colour      Black #000000 and white #FFFFFF only. No accent colours,
- *               tints or gradients. Hierarchy comes from alternating solid
- *               black and solid white areas, plenty of space, and weight —
- *               never from grey fills or a colour accent.
- *   Type        Montserrat Medium (500) for headings, labels and buttons.
- *               Montserrat Light (300) for body copy. Light is never used
- *               below 14px; small white-on-black uses Medium.
- *   Logo        Supplied artwork in /public/brand — placed, never retyped.
+ *   --ink      #09090B  page
+ *   --card     #0E0E11  raised panels
+ *   --accent   #C2A470  muted champagne (used sparingly, for labels + rules)
+ *   --fg       #F2F2F2  body, #FFFFFF headings
+ *   --muted    #94949E  secondary copy
  *
- * The only departure from "black and white only" is hairline rules and
- * field underlines, which use the opposite colour at low alpha so a 1px
- * line reads as a divider rather than shouting. All text and all area
- * fills stay pure #000 / #FFF.
+ * Headings are light weight with negative tracking; eyebrows are small,
+ * letterspaced and champagne. The logo is the supplied artwork in
+ * /public/brand (docs/brand-guidelines.md) — placed, never retyped.
  */
 @theme {
-  --color-ink: #000000;
-  --color-paper: #ffffff;
+  --color-ink: #09090b;
+  --color-card: #0e0e11;
+  --color-fg: #f2f2f2;
+  --color-fg-pure: #ffffff;
+  --color-muted: #94949e;
+  --color-line: #242428;
+  --color-accent: #c2a470;
 
-  /* Hairlines only — never used as a fill or a text colour. */
-  --color-rule-on-ink: rgba(255, 255, 255, 0.22);
-  --color-rule-on-paper: rgba(0, 0, 0, 0.16);
-
-  --font-brand: Montserrat, 'Century Gothic', Arial, sans-serif;
-  --font-sans: Montserrat, 'Century Gothic', Arial, sans-serif;
+  --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -38,110 +35,88 @@
 
   body {
     background-color: var(--color-ink);
-    color: var(--color-paper);
-    font-family: var(--font-brand);
-    font-weight: 300;
+    color: var(--color-fg);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Medium for headings, per the kit. Sentence case is enforced in copy. */
-  h1, h2, h3, h4 {
-    font-family: var(--font-brand);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    line-height: 1.1;
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    color: var(--color-fg-pure);
+    letter-spacing: -0.025em;
+    line-height: 1.08;
     text-wrap: balance;
   }
 
   p { text-wrap: pretty; }
 
+  :focus-visible {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
   ::selection {
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--color-accent);
+    color: #09090b;
   }
 }
 
 @layer components {
-  /* Small uppercase label — Medium, so it holds up white-on-black. */
   .eyebrow {
     font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
+    font-weight: 400;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
+    color: var(--color-accent);
   }
 
-  /* Body copy. Light, and never below 14px. */
-  .body-copy {
-    font-weight: 300;
-    font-size: 1rem;
-    line-height: 1.75;
-  }
-
-  /*
-   * Buttons: Medium weight, square, solid. The brand builds contrast from
-   * solid areas, so the primary button is a solid block that inverts.
-   */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
-    padding: 1rem 2.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    padding: 1rem 2.5rem;
     font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
+    font-weight: 400;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    border: 1px solid currentColor;
-    transition: background-color 0.35s ease, color 0.35s ease;
+    color: #fff;
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  }
+  .btn:hover { background-color: #fff; color: #09090b; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 0.75rem 2rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
+    transition: border-color 0.4s ease, background-color 0.4s ease;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.04);
   }
 
-  /* On a black area: white block, black text; inverts to outline on hover. */
-  .btn-on-ink {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
-    border-color: var(--color-paper);
+  .btn-accent {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
   }
-  .btn-on-ink:hover {
-    background-color: transparent;
-    color: var(--color-paper);
-  }
+  .btn-accent:hover { background-color: var(--color-accent); color: #09090b; }
 
-  /* On a white area: black block, white text. */
-  .btn-on-paper {
-    background-color: var(--color-ink);
-    color: var(--color-paper);
-    border-color: var(--color-ink);
+  /* Image tiles: a slow zoom on hover keeps the page feeling alive. */
+  .tile-img {
+    transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .btn-on-paper:hover {
-    background-color: transparent;
-    color: var(--color-ink);
-  }
-
-  /* Secondary: outline only. */
-  .btn-ghost-ink {
-    background-color: transparent;
-    color: var(--color-paper);
-    border-color: var(--color-rule-on-ink);
-  }
-  .btn-ghost-ink:hover {
-    border-color: var(--color-paper);
-  }
-  .btn-ghost-paper {
-    background-color: transparent;
-    color: var(--color-ink);
-    border-color: var(--color-rule-on-paper);
-  }
-  .btn-ghost-paper:hover {
-    border-color: var(--color-ink);
-  }
-
-  /*
-   * Photography is black and white only, and copy never sits directly on a
-   * busy photo — it goes in a solid panel.
-   */
-  .photo-bw {
-    filter: grayscale(1) contrast(1.04);
-  }
+  .group:hover .tile-img { transform: scale(1.06); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -151,4 +126,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .group:hover .tile-img { transform: none; }
 }

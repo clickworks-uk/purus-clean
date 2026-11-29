@@ -1,11 +1,77 @@
 import type { ServiceId } from './pricing';
 
-/* ---------------------------------------------------------------- *
- * Services — the five lines of business from the Purus Clean sheet
- * ---------------------------------------------------------------- */
+const img = (id: string, w = 1200) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
 
 /* ---------------------------------------------------------------- *
- * Packages — the three published tiers
+ * Service tiles — image-led, one short line each
+ * ---------------------------------------------------------------- */
+
+export interface ServiceTile {
+  id: ServiceId;
+  title: string;
+  line: string;
+  price: string;
+  image: string;
+  /** Tiles marked wide span two columns in the bento grid. */
+  wide?: boolean;
+}
+
+export const SERVICE_TILES: ServiceTile[] = [
+  {
+    id: 'regular',
+    title: 'Regular domestic',
+    line: 'Weekly or fortnightly upkeep.',
+    price: '£20 / hour',
+    image: img('photo-1600210492486-724fe5c67fb0'),
+    wide: true,
+  },
+  {
+    id: 'deep',
+    title: 'Deep clean',
+    line: 'A full reset, top to bottom.',
+    price: 'From £250',
+    image: img('photo-1556911220-bff31c812dba'),
+    wide: true,
+  },
+  {
+    id: 'tenancy',
+    title: 'End of tenancy',
+    line: 'Inventory standard, deposit ready.',
+    price: 'From £250',
+    image: img('photo-1631049307264-da0ec9d70304'),
+  },
+  {
+    id: 'carpet',
+    title: 'Carpet & upholstery',
+    line: 'Extraction cleaning for soft furnishings.',
+    price: 'On request',
+    image: img('photo-1555041469-a586c61ea9bc'),
+  },
+  {
+    id: 'commercial',
+    title: 'Commercial & office',
+    line: 'Cleaned around your hours.',
+    price: '£20–£30 / hour',
+    image: img('photo-1604328698692-f76ea9498e76'),
+  },
+];
+
+/* ---------------------------------------------------------------- *
+ * Gallery — purely visual band
+ * ---------------------------------------------------------------- */
+
+export const GALLERY: { src: string; alt: string }[] = [
+  { src: img('photo-1584622650111-993a426fbf0a', 900), alt: 'A spotless bathroom' },
+  { src: img('photo-1581578731548-c64695cc6952', 900), alt: 'Cleaning interior glass' },
+  { src: img('photo-1628177142898-93e36e4e3a50', 900), alt: 'Eco-friendly products in use' },
+  { src: img('photo-1598928506311-c55ded91a20c', 900), alt: 'A freshly cleaned living room' },
+  { src: img('photo-1586023492125-27b2c045efd7', 900), alt: 'A tidy, styled corner of a room' },
+  { src: img('photo-1502005229762-cf1b2da7c5d6', 900), alt: 'A bright, well-kept lounge' },
+];
+
+/* ---------------------------------------------------------------- *
+ * Packages
  * ---------------------------------------------------------------- */
 
 export interface Package {
@@ -20,89 +86,73 @@ export interface Package {
   bestFor: string;
   footnote?: string;
   featured?: boolean;
-  /** Estimator service this tier maps to. */
   service: ServiceId;
 }
 
 export const PACKAGES: Package[] = [
   {
     n: '01',
-    name: 'Standard Clean',
+    name: 'Standard',
     price: '£20',
     priceNote: 'per hour, per cleaner',
-    summary:
-      'Perfect for regular maintenance and keeping your property fresh and tidy.',
+    summary: 'Regular upkeep that keeps a property fresh.',
     includesLabel: 'Includes',
     includes: [
       'Vacuuming and mopping floors',
       'Dusting surfaces',
-      'Kitchen cleaning',
-      'Bathroom cleaning',
-      'Emptying bins',
-      'General tidying',
-      'Wiping accessible surfaces',
+      'Kitchen and bathroom cleaning',
+      'Bins, tidying and accessible surfaces',
     ],
-    bestFor: 'Homes, regular clients, Airbnb properties and small offices.',
+    bestFor: 'Homes, regular clients, Airbnb and small offices.',
     footnote: 'Minimum booking: 2 hours',
     service: 'regular',
   },
   {
     n: '02',
-    name: 'Deep Clean',
+    name: 'Deep clean',
     price: '£250',
-    summary:
-      'A detailed and intensive cleaning service designed to give your property a complete refresh.',
+    summary: 'A detailed, intensive clean for a complete refresh.',
     includesLabel: 'Everything in Standard, plus',
     includes: [
-      'Deep kitchen cleaning',
+      'Deep kitchen clean',
       'Inside cupboards (when empty)',
-      'Detailed bathroom cleaning',
-      'Skirting boards',
-      'Doors and door frames',
-      'Detailed dusting',
+      'Skirting boards, doors and frames',
       'Built-up dirt and grime removal',
-      'Cleaning behind and underneath accessible furniture',
+      'Behind and under accessible furniture',
     ],
-    bestFor:
-      'One-off cleans, spring cleans and properties needing extra attention.',
+    bestFor: 'One-off and spring cleans, neglected properties.',
     featured: true,
     service: 'deep',
   },
   {
     n: '03',
-    name: 'Premium Clean',
+    name: 'Premium',
     subtitle: 'Move-in / move-out',
     price: '£350',
-    summary:
-      'Our most comprehensive cleaning package, for properties requiring a complete top-to-bottom clean.',
-    includesLabel: 'Everything in Deep Clean, plus',
+    summary: 'Our most comprehensive top-to-bottom clean.',
+    includesLabel: 'Everything in Deep clean, plus',
     includes: [
-      'Full kitchen deep clean',
-      'Oven cleaning',
+      'Full kitchen deep clean and oven',
       'Inside cupboards and drawers',
       'Deep bathroom sanitisation',
       'Internal windows',
-      'Detailed skirting boards and doors',
       'Full property detail clean',
     ],
-    bestFor:
-      'End-of-tenancy properties, landlords, tenants, Airbnb properties and people moving home.',
+    bestFor: 'End of tenancy, landlords, tenants and Airbnb.',
     service: 'tenancy',
   },
 ];
 
-/** The published starting-price table. */
 export const PRICE_TABLE: {
   heading: string;
   note?: string;
-  /** Shown large instead of rows, for the hourly entries. */
   headline?: { value: string; unit: string };
   rows: { label: string; value: string }[];
 }[] = [
   {
     heading: 'Regular cleaning',
-    headline: { value: '£20', unit: 'per hour, per cleaner' },
     note: 'Minimum booking: 2 hours',
+    headline: { value: '£20', unit: 'per hour, per cleaner' },
     rows: [],
   },
   {
@@ -115,7 +165,7 @@ export const PRICE_TABLE: {
     ],
   },
   {
-    heading: 'End-of-tenancy cleaning',
+    heading: 'End-of-tenancy',
     rows: [
       { label: '1 bedroom', value: 'From £250' },
       { label: '2 bedrooms', value: 'From £300' },
@@ -125,125 +175,63 @@ export const PRICE_TABLE: {
   },
   {
     heading: 'Commercial & office',
-    note: 'Weekly and monthly contract packages available',
+    note: 'Weekly and monthly contracts available',
     headline: { value: '£20–£30+', unit: 'per cleaner, per hour' },
     rows: [],
   },
 ];
 
 /* ---------------------------------------------------------------- *
- * Trust, process, comparison, FAQ
+ * Short-form supporting content
  * ---------------------------------------------------------------- */
 
-export interface Credential {
-  name: string;
-  detail: string;
-}
-
-export const CREDENTIALS: Credential[] = [
-  { name: 'FULLY INSURED', detail: 'Insured & reliable' },
-  { name: 'ECO-FRIENDLY', detail: 'Safe, certified products' },
-  { name: 'VETTED STAFF', detail: 'DBS-checked cleaners' },
-  { name: 'FLEXIBLE', detail: 'Scheduling that suits you' },
+export const CREDENTIALS: { name: string; detail: string }[] = [
+  { name: 'Fully insured', detail: 'Insured and reliable' },
+  { name: 'Eco-friendly', detail: 'Safe, certified products' },
+  { name: 'Vetted staff', detail: 'DBS-checked cleaners' },
+  { name: 'Flexible', detail: 'Scheduling that suits you' },
 ];
 
-export interface ProcessStep {
-  step: string;
-  title: string;
-  body: string;
-}
-
-export const PROCESS_STEPS: ProcessStep[] = [
-  {
-    step: '01',
-    title: 'Build your estimate',
-    body: 'Answer a few short questions and see our published rate on screen. No waiting on a sales call to find out the price.',
-  },
-  {
-    step: '02',
-    title: 'Confirm the details',
-    body: 'Send it over with your postcode and preferred date. We come back by phone, WhatsApp or email to lock in the slot.',
-  },
-  {
-    step: '03',
-    title: 'We clean',
-    body: 'An insured, DBS-checked team arrives with eco-friendly products and works to the checklist for your package.',
-  },
-  {
-    step: '04',
-    title: 'You check the work',
-    body: 'Walk the property with us or send feedback afterwards. If something has been missed, we come back and put it right.',
-  },
+export const PROCESS_STEPS: { step: string; title: string; body: string }[] = [
+  { step: '01', title: 'Build your estimate', body: 'See our published rate on screen. No sales call needed.' },
+  { step: '02', title: 'Confirm the details', body: 'Send your postcode and date. We come back to book it in.' },
+  { step: '03', title: 'We clean', body: 'An insured, DBS-checked team works to your package checklist.' },
+  { step: '04', title: 'You check the work', body: 'Anything missed, tell us and we come back and put it right.' },
 ];
 
-export interface Comparison {
-  point: string;
-  purus: string;
-  others: string;
-}
-
-export const COMPARISONS: Comparison[] = [
-  {
-    point: 'What it costs',
-    purus: 'Published rates — £20 an hour, deep cleans from £250 — on the website before you call',
-    others: 'Prices quoted only after a site visit and a follow-up call',
-  },
-  {
-    point: 'Who turns up',
-    purus: 'Insured, DBS-checked cleaners working to the checklist for your package',
-    others: 'A rotating pool of subcontracted agency staff',
-  },
-  {
-    point: 'Products',
-    purus: 'Eco-friendly products included in the price, safe around children and pets',
-    others: 'Harsh chemicals, or you supply your own',
-  },
-  {
-    point: 'What you get',
-    purus: 'A written checklist per package, so you know exactly what is covered',
-    others: 'A vague "general clean" with the scope left open',
-  },
-  {
-    point: 'Scheduling',
-    purus: 'Weekly, fortnightly, monthly or one-off — including out of hours for commercial sites',
-    others: 'Fixed weekday slots that work around the contractor, not you',
-  },
+/** Short, scannable — the long prose version read as a wall of text. */
+export const COMPARISONS: { point: string; purus: string; others: string }[] = [
+  { point: 'Pricing', purus: 'Published online, before you call', others: 'Quoted after a site visit' },
+  { point: 'Your cleaner', purus: 'Insured, DBS-checked, consistent', others: 'Rotating agency staff' },
+  { point: 'Products', purus: 'Eco-friendly, included', others: 'Harsh, or you supply them' },
+  { point: 'Scope', purus: 'A written checklist per package', others: 'A vague "general clean"' },
 ];
 
-export interface Faq {
-  q: string;
-  a: string;
-}
-
-export const FAQS: Faq[] = [
+export const FAQS: { q: string; a: string }[] = [
   {
     q: 'How does the £20 per hour rate work?',
-    a: 'It is £20 per hour for each cleaner on site, with a minimum booking of two hours. So a two-hour visit from one cleaner is £40; sending two cleaners for two hours is £80 and gets the job done in half the time.',
+    a: 'It is £20 per hour for each cleaner on site, minimum two hours. Two cleaners for two hours is £80 and halves the time.',
   },
   {
-    q: 'What is the difference between a deep clean and end-of-tenancy?',
-    a: 'A deep clean is an intensive refresh — skirting boards, door frames, built-up grime and behind the furniture. End-of-tenancy is our Premium package: everything in the deep clean plus the full kitchen, oven, inside cupboards and drawers, internal windows and deep bathroom sanitisation.',
+    q: 'Deep clean or end of tenancy?',
+    a: 'A deep clean is an intensive refresh. End of tenancy is our Premium package: the same, plus oven, inside cupboards and drawers, internal windows and deep bathroom sanitisation.',
   },
   {
     q: 'Is the price on screen the price I pay?',
-    a: 'The estimator uses our published rates, so it reflects what we actually charge. We confirm the final figure once we know the size and condition of the property — and we will always tell you before anything changes.',
+    a: 'It uses our published rates, so it reflects what we charge. We confirm the final figure once we know the size and condition of the property.',
   },
   {
     q: 'Are your products safe around children and pets?',
-    a: 'Yes. We use eco-friendly products as standard. If anyone in the household has a specific allergy or sensitivity, mention it when you book and we will adjust what we bring.',
+    a: 'Yes, we use eco-friendly products as standard. Tell us about any allergies when you book and we will adjust what we bring.',
   },
   {
     q: 'Which areas do you cover?',
-    a: 'We serve homes, businesses and rental properties across the West Midlands. Send us your postcode with your enquiry and we will confirm cover straight away.',
-  },
-  {
-    q: 'Do you clean Airbnb and rental changeovers?',
-    a: 'Regularly. The Standard package suits routine changeovers, and the Premium move-in / move-out package is built for full turnarounds between tenancies.',
+    a: 'Birmingham, Solihull, Wolverhampton and the wider West Midlands. Send your postcode and we will confirm.',
   },
 ];
 
 export const CONTACT = {
   areaLong: 'Homes, businesses and rental properties across the West Midlands',
   areaShort: 'West Midlands',
-  tagline: 'Clean spaces. Pure results.',
+  tagline: 'Cleaning solutions',
 };

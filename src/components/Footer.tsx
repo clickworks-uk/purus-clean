@@ -23,13 +23,13 @@ const COLUMNS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/22 bg-ink px-6 py-20 text-paper sm:px-10">
+    <footer className="border-t border-line bg-ink px-6 py-16 sm:px-10">
       <div className="mx-auto w-full max-w-[1400px]">
         <div className="grid gap-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div>
             {/* Clear space around the logo: the height of the capital P. */}
             <Logo variant="primary" tone="white" width={220} />
-            <p className="body-copy mt-10 max-w-xs text-[0.875rem]">
+            <p className="mt-9 max-w-xs text-[0.875rem] font-light leading-relaxed text-muted">
               Cleaning homes, businesses and rental properties across the West
               Midlands. Insured, DBS-checked and eco-friendly as standard.
             </p>
@@ -37,7 +37,7 @@ export default function Footer() {
 
           {COLUMNS.map((col) => (
             <div key={col.heading}>
-              <p className="text-xs font-medium uppercase tracking-[0.2em]">
+              <p className="text-[0.625rem] uppercase tracking-[0.24em] text-muted">
                 {col.heading}
               </p>
               <ul className="mt-6 space-y-3.5">
@@ -45,7 +45,7 @@ export default function Footer() {
                   <li key={l.label}>
                     <a
                       href={l.href}
-                      className="body-copy text-[0.875rem] transition-opacity duration-300 hover:opacity-55"
+                      className="text-[0.875rem] font-light text-muted transition-colors duration-300 hover:text-accent"
                     >
                       {l.label}
                     </a>
@@ -56,12 +56,12 @@ export default function Footer() {
           ))}
 
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.2em]">Contact</p>
-            <ul className="body-copy mt-6 space-y-3.5 text-[0.875rem]">
+            <p className="text-[0.625rem] uppercase tracking-[0.24em] text-muted">Contact</p>
+            <ul className="mt-6 space-y-3.5 text-[0.875rem] font-light text-muted">
               <li>West Midlands, United Kingdom</li>
               <li>Seven days a week</li>
               <li>
-                <a href="#contact" className="transition-opacity hover:opacity-55">
+                <a href="#contact" className="transition-colors hover:text-accent">
                   Send an enquiry
                 </a>
               </li>
@@ -69,11 +69,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/22 pt-8 sm:flex-row">
-          <p className="body-copy text-[0.8125rem]">
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 sm:flex-row">
+          <p className="text-[0.8125rem] font-light text-muted">
             © {new Date().getFullYear()} Purus Clean. All rights reserved.
           </p>
-          <p className="text-xs font-medium uppercase tracking-[0.2em]">
+          <p className="text-[0.625rem] uppercase tracking-[0.24em] text-muted">
             Cleaning solutions
           </p>
         </div>
