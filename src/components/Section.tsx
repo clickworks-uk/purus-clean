@@ -9,10 +9,6 @@ interface HeaderProps {
   className?: string;
 }
 
-/**
- * Eyebrow + headline + lede block. Mirrors the rhythm of the reference
- * site: a small letterspaced label above a large, tight headline.
- */
 export function SectionHeader({
   eyebrow,
   title,
@@ -22,15 +18,15 @@ export function SectionHeader({
 }: HeaderProps) {
   const centred = align === 'center';
   return (
-    <Reveal
-      className={`${centred ? 'mx-auto max-w-3xl text-center' : 'max-w-2xl'} ${className}`}
-    >
-      <p className="eyebrow text-accent">{eyebrow}</p>
-      <h2 className="mt-4 text-3xl font-extrabold text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
-        {title}
-      </h2>
+    <Reveal className={`${centred ? 'mx-auto max-w-3xl text-center' : 'max-w-2xl'} ${className}`}>
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 className="mt-6 text-[1.875rem] sm:text-[2.5rem] lg:text-[2.875rem]">{title}</h2>
       {lede && (
-        <p className={`mt-5 text-base leading-relaxed text-muted sm:text-lg ${centred ? 'mx-auto max-w-2xl' : ''}`}>
+        <p
+          className={`mt-7 text-[0.9375rem] font-light leading-relaxed text-muted ${
+            centred ? 'mx-auto max-w-2xl' : ''
+          }`}
+        >
           {lede}
         </p>
       )}
@@ -42,16 +38,28 @@ interface SectionProps {
   id?: string;
   children: ReactNode;
   className?: string;
-  /** Narrower container for reading-heavy sections. */
   width?: 'default' | 'narrow' | 'wide';
+  /** Faint raised panel, as the reference uses for its services band. */
+  raised?: boolean;
 }
 
-export function Section({ id, children, className = '', width = 'default' }: SectionProps) {
+export function Section({
+  id,
+  children,
+  className = '',
+  width = 'default',
+  raised = false,
+}: SectionProps) {
   const max =
-    width === 'narrow' ? 'max-w-4xl' : width === 'wide' ? 'max-w-7xl' : 'max-w-6xl';
+    width === 'narrow' ? 'max-w-4xl' : width === 'wide' ? 'max-w-[1400px]' : 'max-w-6xl';
   return (
-    <section id={id} className={`scroll-mt-24 py-20 sm:py-24 lg:py-28 ${className}`}>
-      <div className={`mx-auto w-full ${max} px-5 sm:px-8`}>{children}</div>
+    <section
+      id={id}
+      className={`scroll-mt-20 py-24 lg:py-32 ${
+        raised ? 'border-y border-white/5 bg-white/[0.035]' : 'bg-ink'
+      } ${className}`}
+    >
+      <div className={`mx-auto w-full ${max} px-6 sm:px-10`}>{children}</div>
     </section>
   );
 }

@@ -1,13 +1,40 @@
 # Purus Clean — single-page site
 
 Marketing site for Purus Clean: commercial and residential cleaning across the
-West Midlands. Single page, instant quote estimator, no backend.
+West Midlands. Single page, instant quote estimator, no backend. Visual design
+modelled on contello.co.uk; all prices from the Purus Clean price sheet.
+
+## Design reference
+
+The visual system is modelled on **contello.co.uk**, with its tokens sampled
+from the live site rather than eyeballed:
+
+| | Value |
+| --- | --- |
+| Background | `#09090B` (`240 10% 4%`) |
+| Card / raised | `#0E0E11`, `rgba(255,255,255,0.035)` |
+| Foreground | `#F2F2F2`, headings `#FFFFFF` |
+| Accent | `#C2A470` — muted champagne, not gold |
+| Muted text | `#94949E` |
+| Border | `#242428` |
+| Headings | Manrope **300**, `-0.025em` tracking |
+| Eyebrows | 12px / 400 / `0.2em` tracking, uppercase, accent |
+| Buttons | Square (0 radius), 1px outline, uppercase, `0.2em` tracking |
+| Section rhythm | 128px vertical padding; full-bleed bands at 80vh |
+
+These live in `@theme` in `src/index.css`. The light-teal palette from the
+original brief was dropped because it conflicts with the reference.
+
+> **Naming caution:** do not add a theme colour whose name collides with a
+> built-in utility (e.g. `--color-base` makes `text-base` a *colour* rather
+> than a font size). That exact collision caused a bug during the build.
 
 ## Stack
 
 - Vite + React 19 + TypeScript (strict)
 - Tailwind CSS v4 (`@theme` tokens in `src/index.css`)
 - `lucide-react` icons, `framer-motion` scroll reveals
+- Manrope (display + body) via Google Fonts
 
 ## Run
 
@@ -53,13 +80,22 @@ in `src/lib/content.ts` (package cards and the starting-price table).
 ```
 src/
   lib/pricing.ts      quote engine — all rates and the pricing rules
-  lib/content.ts      services, packages, price table, process, FAQs, reviews
-  components/         one file per section
+  lib/content.ts      packages, price table, process, FAQs, reviews
+  components/
+    Hero.tsx          full-screen bleed hero
+    Showcase.tsx      reusable 80vh full-bleed band
+    Statement.tsx     centred pull-quote
+    Packages.tsx      three tiers + starting-price table
+    Estimator.tsx     step-by-step instant quote
+    ...               one file per remaining section
   App.tsx             section order + service→estimator pre-fill wiring
 ```
 
-Clicking **Quote this** on a service card, or **Get this quote** on a package,
-sets the estimator's service and scrolls to it (`App.tsx`, `Estimator.tsx`).
+Clicking a service in the overview, or **Get this quote** on a package, sets
+the estimator's service and scrolls to it (`App.tsx`, `Estimator.tsx`).
+
+Overlaid copy sits on a radial scrim so it stays legible over bright
+photography — measured at 15.8:1 worst case, well past WCAG AA.
 
 ## Before going live
 

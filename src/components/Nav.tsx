@@ -1,47 +1,27 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, Sparkles, ArrowRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import Logo from './Logo';
 
 const LINKS = [
   { href: '#services', label: 'Services' },
   { href: '#prices', label: 'Prices' },
-  { href: '#why-us', label: 'Why Us' },
-  { href: '#process', label: 'Process' },
-  { href: '#reviews', label: 'Reviews' },
+  { href: '#quote', label: 'Quote' },
+  { href: '#about', label: 'About' },
+  { href: '#testimonials', label: 'Reviews' },
 ];
-
-export function Wordmark({ compact = false }: { compact?: boolean }) {
-  return (
-    <a href="#top" className="group flex items-center gap-2.5" aria-label="Purus Clean — home">
-      <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent text-white shadow-sm transition-transform duration-300 group-hover:-rotate-6">
-        <Sparkles className="h-[18px] w-[18px]" strokeWidth={2.4} />
-      </span>
-      <span className="leading-none">
-        <span className="block font-display text-[1.0625rem] font-extrabold tracking-tight text-ink">
-          Purus<span className="text-accent">Clean</span>
-        </span>
-        {!compact && (
-          <span className="mt-0.5 hidden font-display text-[0.5625rem] font-semibold uppercase tracking-[0.22em] text-subtle sm:block">
-            Clean spaces · Pure results
-          </span>
-        )}
-      </span>
-    </a>
-  );
-}
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Prevent the page scrolling behind the open mobile sheet.
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     return () => {
@@ -51,21 +31,23 @@ export default function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ease-in-out ${
         scrolled
-          ? 'border-b border-line bg-canvas/95 py-3 backdrop-blur-xl'
-          : 'border-b border-transparent bg-transparent py-5'
+          ? 'border-line bg-ink/90 py-4 backdrop-blur-xl'
+          : 'border-transparent bg-transparent py-6'
       }`}
     >
-      <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Wordmark />
+      <nav className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-8 px-6 sm:px-10">
+        <a href="#top" aria-label="Purus Clean — home">
+          <Logo />
+        </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-9 lg:flex">
           {LINKS.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:bg-white hover:text-ink"
+                className="text-xs font-normal uppercase tracking-[0.2em] text-fg/70 transition-colors duration-300 hover:text-accent"
               >
                 {l.label}
               </a>
@@ -73,22 +55,18 @@ export default function Nav() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <a
-            href="#quote"
-            className="hidden items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-accent hover:shadow-md sm:inline-flex"
-          >
-            Get a Free Quote
-            <ArrowRight className="h-4 w-4" />
+        <div className="flex items-center gap-4">
+          <a href="#contact" className="btn-ghost hidden sm:inline-flex">
+            Enquire
           </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
-            className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-white text-ink lg:hidden"
+            className="text-fg transition-colors hover:text-accent lg:hidden"
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {open ? <X className="h-6 w-6" strokeWidth={1.2} /> : <Menu className="h-6 w-6" strokeWidth={1.2} />}
           </button>
         </div>
       </nav>
@@ -96,11 +74,11 @@ export default function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="absolute inset-x-0 top-full border-b border-line bg-canvas px-5 pb-6 pt-2 shadow-lg lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="absolute inset-x-0 top-full border-y border-line bg-ink px-6 pb-8 pt-2 sm:px-10 lg:hidden"
           >
             <ul className="flex flex-col">
               {LINKS.map((l) => (
@@ -108,20 +86,15 @@ export default function Nav() {
                   <a
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className="block border-b border-line py-3.5 font-display text-base font-semibold text-ink"
+                    className="block border-b border-line py-4 text-sm font-light uppercase tracking-[0.2em] text-fg"
                   >
                     {l.label}
                   </a>
                 </li>
               ))}
             </ul>
-            <a
-              href="#quote"
-              onClick={() => setOpen(false)}
-              className="mt-5 flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-semibold text-white"
-            >
-              Get a Free Quote
-              <ArrowRight className="h-4 w-4" />
+            <a href="#contact" onClick={() => setOpen(false)} className="btn mt-7 w-full">
+              Enquire
             </a>
           </motion.div>
         )}

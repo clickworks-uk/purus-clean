@@ -4,36 +4,27 @@ import Reveal from './Reveal';
 
 export default function Process() {
   return (
-    <Section id="process" width="wide" className="bg-white">
+    <Section id="process" width="wide">
       <SectionHeader
         eyebrow="How it works"
         title="Four steps from enquiry to spotless"
         lede="No site visit before you get a price, and no contract you cannot leave."
       />
 
-      <div className="relative mt-14">
-        {/* Connecting rule on large screens */}
-        <div
-          aria-hidden
-          className="absolute left-0 right-0 top-[34px] hidden h-px bg-line lg:block"
-        />
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {PROCESS_STEPS.map((s, i) => (
-            <Reveal key={s.step} delay={i * 0.08}>
-              <div className="relative">
-                <span className="relative z-10 grid h-[68px] w-[68px] place-items-center rounded-2xl border border-line bg-canvas font-display text-xl font-extrabold text-accent">
-                  {s.step}
-                </span>
-                <h3 className="mt-6 font-display text-lg font-bold text-ink">
-                  {s.title}
-                </h3>
-                <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
-                  {s.body}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+      <div className="mt-20 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        {PROCESS_STEPS.map((s, i) => (
+          <Reveal key={s.step} delay={i * 0.08}>
+            <div className="border-t border-line pt-7">
+              <p className="text-[0.6875rem] uppercase tracking-[0.24em] text-accent">
+                {s.step}
+              </p>
+              <h3 className="mt-5 text-xl font-light text-fg-pure">{s.title}</h3>
+              <p className="mt-3.5 text-[0.875rem] font-light leading-relaxed text-muted">
+                {s.body}
+              </p>
+            </div>
+          </Reveal>
+        ))}
       </div>
     </Section>
   );

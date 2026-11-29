@@ -4,85 +4,6 @@ import type { ServiceId } from './pricing';
  * Services — the five lines of business from the Purus Clean sheet
  * ---------------------------------------------------------------- */
 
-export interface ServiceCard {
-  id: ServiceId;
-  eyebrow: string;
-  title: string;
-  description: string;
-  points: string[];
-  price: string;
-  icon: 'home' | 'building' | 'key' | 'sofa' | 'sparkles';
-  image: string;
-  /** Which estimator track this card pre-fills. */
-  track: 'residential' | 'commercial';
-}
-
-const img = (id: string) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=70`;
-
-export const SERVICE_CARDS: ServiceCard[] = [
-  {
-    id: 'commercial',
-    eyebrow: 'Workplaces',
-    title: 'Commercial & office cleaning',
-    description:
-      'Offices, retail units and workspaces cleaned around your hours, on a weekly or monthly contract package.',
-    points: ['Weekly & monthly contracts', 'Out-of-hours scheduling', 'Washrooms & communal areas'],
-    price: '£20–£30+ per cleaner, per hour',
-    icon: 'building',
-    image: img('photo-1524758631624-e2822e304c36'),
-    track: 'commercial',
-  },
-  {
-    id: 'tenancy',
-    eyebrow: 'Moving out',
-    title: 'End-of-tenancy deep cleans',
-    description:
-      'Our most comprehensive top-to-bottom clean: full kitchen, oven, inside cupboards and drawers, internal windows and deep bathroom sanitisation.',
-    points: ['Oven & internal windows included', 'Inside cupboards and drawers', 'For landlords, tenants & Airbnb'],
-    price: 'From £250',
-    icon: 'key',
-    image: img('photo-1556911220-bff31c812dba'),
-    track: 'residential',
-  },
-  {
-    id: 'regular',
-    eyebrow: 'Homes',
-    title: 'Regular domestic cleaning',
-    description:
-      'Routine upkeep that keeps your home fresh and tidy — floors, dusting, kitchen, bathroom, bins and accessible surfaces.',
-    points: ['£20 per hour, per cleaner', 'Minimum booking 2 hours', 'Weekly, fortnightly or monthly'],
-    price: '£20 per hour, per cleaner',
-    icon: 'home',
-    image: img('photo-1502005229762-cf1b2da7c5d6'),
-    track: 'residential',
-  },
-  {
-    id: 'deep',
-    eyebrow: 'One-off',
-    title: 'Deep cleaning services',
-    description:
-      'A detailed and intensive clean designed to give the property a complete refresh — skirting boards, door frames and built-up grime included.',
-    points: ['Behind & under furniture', 'Skirting boards and door frames', 'Spring cleans & neglected properties'],
-    price: 'From £250',
-    icon: 'sparkles',
-    image: img('photo-1584622650111-993a426fbf0a'),
-    track: 'residential',
-  },
-  {
-    id: 'carpet',
-    eyebrow: 'Soft furnishings',
-    title: 'Carpet & upholstery cleaning',
-    description:
-      'Deep extraction cleaning for carpets, rugs and upholstery, priced on the number of rooms and the fabric involved.',
-    points: ['Carpets, rugs & sofas', 'Stain and odour treatment', 'Quoted after a quick chat'],
-    price: 'Quoted on request',
-    icon: 'sofa',
-    image: img('photo-1555041469-a586c61ea9bc'),
-    track: 'residential',
-  },
-];
-
 /* ---------------------------------------------------------------- *
  * Packages — the three published tiers
  * ---------------------------------------------------------------- */
@@ -101,6 +22,8 @@ export interface Package {
   featured?: boolean;
   /** Estimator service this tier maps to. */
   service: ServiceId;
+  image: string;
+  icon: 'brush' | 'sparkles' | 'crown';
 }
 
 export const PACKAGES: Package[] = [
@@ -124,6 +47,8 @@ export const PACKAGES: Package[] = [
     bestFor: 'Homes, regular clients, Airbnb properties and small offices.',
     footnote: 'Minimum booking: 2 hours',
     service: 'regular',
+    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=72',
+    icon: 'brush',
   },
   {
     n: '02',
@@ -146,6 +71,8 @@ export const PACKAGES: Package[] = [
       'One-off cleans, spring cleans and properties needing extra attention.',
     featured: true,
     service: 'deep',
+    image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=72',
+    icon: 'sparkles',
   },
   {
     n: '03',
@@ -167,6 +94,8 @@ export const PACKAGES: Package[] = [
     bestFor:
       'End-of-tenancy properties, landlords, tenants, Airbnb properties and people moving home.',
     service: 'tenancy',
+    image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=72',
+    icon: 'crown',
   },
 ];
 
@@ -174,15 +103,21 @@ export const PACKAGES: Package[] = [
 export const PRICE_TABLE: {
   heading: string;
   note?: string;
+  icon: 'home' | 'sparkles' | 'key' | 'building';
+  /** Shown large instead of rows, for the hourly entries. */
+  headline?: { value: string; unit: string };
   rows: { label: string; value: string }[];
 }[] = [
   {
     heading: 'Regular cleaning',
+    icon: 'home',
+    headline: { value: '£20', unit: 'per hour, per cleaner' },
     note: 'Minimum booking: 2 hours',
-    rows: [{ label: 'Per cleaner, per hour', value: '£20' }],
+    rows: [],
   },
   {
     heading: 'Deep cleaning',
+    icon: 'sparkles',
     rows: [
       { label: '1 bedroom', value: 'From £250' },
       { label: '2 bedrooms', value: 'From £300' },
@@ -192,6 +127,7 @@ export const PRICE_TABLE: {
   },
   {
     heading: 'End-of-tenancy cleaning',
+    icon: 'key',
     rows: [
       { label: '1 bedroom', value: 'From £250' },
       { label: '2 bedrooms', value: 'From £300' },
@@ -201,8 +137,10 @@ export const PRICE_TABLE: {
   },
   {
     heading: 'Commercial & office',
+    icon: 'building',
     note: 'Weekly and monthly contract packages available',
-    rows: [{ label: 'Per cleaner, per hour', value: '£20–£30+' }],
+    headline: { value: '£20–£30+', unit: 'per cleaner, per hour' },
+    rows: [],
   },
 ];
 

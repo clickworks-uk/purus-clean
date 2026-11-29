@@ -1,25 +1,14 @@
-import { Sparkles } from 'lucide-react';
-import { CONTACT } from '../lib/content';
+import Logo from './Logo';
 
 const COLUMNS = [
   {
     heading: 'Explore',
     links: [
+      { label: 'Home', href: '#top' },
       { label: 'Services', href: '#services' },
       { label: 'Prices', href: '#prices' },
-      { label: 'Why Us', href: '#why-us' },
-      { label: 'Process', href: '#process' },
-      { label: 'Reviews', href: '#reviews' },
-    ],
-  },
-  {
-    heading: 'Services',
-    links: [
-      { label: 'Regular domestic', href: '#services' },
-      { label: 'Deep cleaning', href: '#services' },
-      { label: 'End of tenancy', href: '#services' },
-      { label: 'Commercial & office', href: '#services' },
-      { label: 'Carpet & upholstery', href: '#services' },
+      { label: 'Get a Quote', href: '#quote' },
+      { label: 'Reviews', href: '#testimonials' },
     ],
   },
   {
@@ -34,36 +23,28 @@ const COLUMNS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-white">
-      <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
+    <footer className="border-t border-white/10 bg-black px-6 py-20 sm:px-10">
+      <div className="mx-auto w-full max-w-[1400px]">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent text-white">
-                <Sparkles className="h-[18px] w-[18px]" strokeWidth={2.4} />
-              </span>
-              <span className="font-display text-[1.0625rem] font-extrabold tracking-tight text-ink">
-                Purus<span className="text-accent">Clean</span>
-              </span>
-            </div>
-            <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed text-muted">
-              {CONTACT.areaLong}. Insured, DBS-checked and eco-friendly as
-              standard.
-            </p>
-            <p className="mt-5 font-display text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-accent">
-              {CONTACT.tagline}
+            <Logo size="lg" />
+            <p className="mt-8 max-w-xs text-[0.875rem] font-light leading-relaxed text-muted">
+              Cleaning homes, businesses and rental properties across the West
+              Midlands — insured, DBS-checked and eco-friendly as standard.
             </p>
           </div>
 
           {COLUMNS.map((col) => (
             <div key={col.heading}>
-              <p className="eyebrow text-subtle">{col.heading}</p>
-              <ul className="mt-4 space-y-2.5">
+              <p className="text-[0.625rem] uppercase tracking-[0.24em] text-fg/40">
+                {col.heading}
+              </p>
+              <ul className="mt-6 space-y-3.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     <a
                       href={l.href}
-                      className="text-[0.9375rem] text-muted transition-colors hover:text-accent"
+                      className="text-[0.875rem] font-light text-muted transition-colors duration-300 hover:text-accent"
                     >
                       {l.label}
                     </a>
@@ -72,14 +53,29 @@ export default function Footer() {
               </ul>
             </div>
           ))}
+
+          <div>
+            <p className="text-[0.625rem] uppercase tracking-[0.24em] text-fg/40">
+              Contact
+            </p>
+            <ul className="mt-6 space-y-3.5 text-[0.875rem] font-light text-muted">
+              <li>West Midlands, United Kingdom</li>
+              <li>Mon–Sun, 7 days a week</li>
+              <li>
+                <a href="#contact" className="transition-colors hover:text-accent">
+                  Send an enquiry
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-line pt-7 sm:flex-row">
-          <p className="text-[0.8125rem] text-subtle">
+        <div className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
+          <p className="text-[0.75rem] font-light text-fg/35">
             © {new Date().getFullYear()} Purus Clean. All rights reserved.
           </p>
-          <p className="text-[0.8125rem] text-subtle">
-            Serving the {CONTACT.areaShort}
+          <p className="text-[0.6875rem] uppercase tracking-[0.22em] text-fg/35">
+            Clean spaces. Pure results.
           </p>
         </div>
       </div>

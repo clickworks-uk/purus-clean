@@ -1,71 +1,127 @@
 @import 'tailwindcss';
 
+/*
+ * Design tokens sampled from the reference site (contello.co.uk):
+ *   --background 240 10% 4%   → #09090B
+ *   --card       240 10% 6%   → #0E0E11
+ *   --foreground 0 0% 95%     → #F2F2F2
+ *   --accent     38 40% 60%   → #C2A470  (champagne, not gold)
+ *   --muted-fg   240 5% 60%   → #94949E
+ *   --border     240 5% 15%   → #242428
+ * Headings are Manrope 300 with negative tracking; eyebrows are 12px /
+ * 400 / 2.4px letterspacing in the accent; buttons are square outlines.
+ */
 @theme {
-  /* Core palette */
-  --color-canvas: #f8fafc;
-  --color-surface: #ffffff;
-  --color-ink: #0f172a;
-  --color-muted: #475569;
-  --color-subtle: #94a3b8;
-  --color-line: #e2e8f0;
-
-  /* Accent */
-  --color-accent: #0d9488;
-  --color-accent-dark: #0f766e;
-  --color-accent-deep: #134e4a;
-  --color-accent-soft: #f0fdfa;
-  --color-accent-tint: #ccfbf1;
+  --color-ink: #09090b;
+  --color-card: #0e0e11;
+  --color-raise: rgba(255, 255, 255, 0.05);
+  --color-fg: #f2f2f2;
+  --color-fg-pure: #ffffff;
+  --color-muted: #94949e;
+  --color-line: #242428;
+  --color-line-soft: rgba(255, 255, 255, 0.12);
+  --color-accent: #c2a470;
+  --color-accent-soft: rgba(194, 164, 112, 0.14);
 
   --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-
-  --radius-2xl: 1rem;
-  --radius-3xl: 1.5rem;
+  --font-sans: 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--color-ink);
+    color: var(--color-fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4 {
+  /* Headings are LIGHT weight on the reference site — this is the
+     single biggest part of its character. */
+  h1, h2, h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.028em;
+    font-weight: 300;
+    color: var(--color-fg-pure);
+    letter-spacing: -0.025em;
+    line-height: 1.08;
     text-wrap: balance;
   }
 
   p { text-wrap: pretty; }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 1px solid var(--color-accent);
+    outline-offset: 4px;
   }
 
   ::selection {
-    background: var(--color-accent-tint);
-    color: var(--color-accent-deep);
+    background: var(--color-accent);
+    color: #09090b;
   }
 }
 
 @layer components {
-  /* Uppercase letterspaced micro-label, mirroring the reference site's eyebrows */
+  /* 12px / 400 / 2.4px tracking / champagne — the reference's eyebrow */
   .eyebrow {
-    font-family: var(--font-display);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  /* Square outline button, primary (solid white hairline) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    padding: 1rem 2.5rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  }
+  .btn:hover {
+    background-color: #fff;
+    color: #09090b;
+  }
+
+  /* Secondary — faint hairline, smaller */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.75rem 2rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
+    transition: border-color 0.4s ease, background-color 0.4s ease;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  .btn-accent {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .btn-accent:hover {
+    background-color: var(--color-accent);
+    color: #09090b;
   }
 }
 

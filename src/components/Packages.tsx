@@ -1,4 +1,3 @@
-import { Check, ArrowRight } from 'lucide-react';
 import { PACKAGES, PRICE_TABLE } from '../lib/content';
 import type { ServiceId } from '../lib/pricing';
 import { Section, SectionHeader } from './Section';
@@ -10,146 +9,152 @@ interface Props {
 
 export default function Packages({ onSelect }: Props) {
   return (
-    <Section id="prices" width="wide" className="bg-white">
+    <Section id="prices" width="wide">
       <SectionHeader
         eyebrow="Our cleaning packages"
         title="Flexible options for every need"
-        lede="Choose the package that fits your property, business or rental. Every price below is what we publish — no quote-on-request games."
+        lede="Choose the package that fits your property, business or rental. Every figure below is published up front."
       />
 
       {/* ---------- Tiers ---------- */}
-      <div className="mt-14 grid items-start gap-6 lg:grid-cols-3">
+      <div className="mt-20 grid gap-px bg-line lg:grid-cols-3">
         {PACKAGES.map((p, i) => (
-          <Reveal key={p.n} delay={i * 0.08}>
+          <Reveal key={p.n} delay={i * 0.08} className="h-full">
             <article
-              className={`relative flex h-full flex-col rounded-3xl border p-7 transition-all duration-300 sm:p-8 ${
-                p.featured
-                  ? 'border-accent/30 bg-accent-soft shadow-xl shadow-accent/10 lg:-translate-y-3'
-                  : 'border-line bg-canvas hover:-translate-y-1 hover:shadow-lg'
+              className={`flex h-full flex-col px-8 py-10 transition-colors duration-500 ${
+                p.featured ? 'bg-white/[0.045]' : 'bg-ink hover:bg-white/[0.02]'
               }`}
             >
-              {p.featured && (
-                <span className="absolute -top-3 left-7 rounded-full bg-accent px-3 py-1 font-display text-[0.625rem] font-bold uppercase tracking-[0.14em] text-white shadow-md">
-                  Most popular
-                </span>
-              )}
-
-              <div className="flex items-baseline gap-2">
-                <span className="font-display text-xs font-bold text-subtle">{p.n}</span>
-                <h3 className="font-display text-xl font-extrabold text-ink">{p.name}</h3>
+              <div className="flex items-baseline justify-between gap-4">
+                <p className="eyebrow">{p.name}</p>
+                {p.featured && (
+                  <span className="text-[0.625rem] uppercase tracking-[0.2em] text-fg/40">
+                    Most chosen
+                  </span>
+                )}
               </div>
               {p.subtitle && (
-                <p className="mt-1 font-display text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-accent-dark">
+                <p className="mt-2 text-[0.6875rem] uppercase tracking-[0.18em] text-fg/40">
                   {p.subtitle}
                 </p>
               )}
 
-              <div className="mt-5 flex items-end gap-2">
-                <span className="font-display text-[2.75rem] font-extrabold leading-none text-ink">
+              <div className="mt-8 flex items-end gap-3">
+                <span className="text-[3rem] font-extralight leading-none text-fg-pure">
                   {p.price}
                 </span>
                 {p.priceNote && (
-                  <span className="pb-1 text-[0.8125rem] font-medium leading-tight text-muted">
-                    {p.priceNote}
+                  <span className="pb-1.5 text-[0.6875rem] uppercase leading-tight tracking-[0.14em] text-muted">
+                    {p.priceNote.split(', ').map((l) => (
+                      <span key={l} className="block">
+                        {l}
+                      </span>
+                    ))}
                   </span>
                 )}
               </div>
 
-              <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">
+              <p className="mt-7 text-[0.875rem] font-light leading-relaxed text-muted">
                 {p.summary}
               </p>
 
-              <p className="eyebrow mt-7 text-accent-dark">{p.includesLabel}</p>
-              <ul className="mt-3.5 flex-1 space-y-2.5">
+              <p className="mt-9 text-[0.625rem] uppercase tracking-[0.2em] text-fg/40">
+                {p.includesLabel}
+              </p>
+              <ul className="mt-5 flex-1 space-y-3">
                 {p.includes.map((inc) => (
-                  <li key={inc} className="flex items-start gap-2.5 text-sm text-muted">
-                    <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                      strokeWidth={3}
-                    />
+                  <li
+                    key={inc}
+                    className="flex items-start gap-3 text-[0.875rem] font-light leading-snug text-fg/75"
+                  >
+                    <span aria-hidden className="mt-2 h-px w-3 shrink-0 bg-accent/70" />
                     <span>{inc}</span>
                   </li>
                 ))}
               </ul>
 
-              <div
-                className={`mt-7 rounded-2xl p-4 ${
-                  p.featured ? 'bg-white' : 'bg-white'
-                } border border-line`}
-              >
-                <p className="eyebrow text-subtle">Best for</p>
-                <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-muted">
+              <div className="mt-9 border-t border-line pt-6">
+                <p className="text-[0.625rem] uppercase tracking-[0.2em] text-fg/40">
+                  Best for
+                </p>
+                <p className="mt-2.5 text-[0.8125rem] font-light leading-relaxed text-muted">
                   {p.bestFor}
                 </p>
+                {p.footnote && (
+                  <p className="mt-3 text-[0.6875rem] uppercase tracking-[0.18em] text-accent/80">
+                    {p.footnote}
+                  </p>
+                )}
               </div>
-
-              {p.footnote && (
-                <p className="mt-3 text-center text-[0.75rem] font-semibold uppercase tracking-wider text-subtle">
-                  {p.footnote}
-                </p>
-              )}
 
               <button
                 type="button"
                 onClick={() => onSelect(p.service)}
-                className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-300 ${
-                  p.featured
-                    ? 'bg-accent text-white shadow-lg shadow-accent/25 hover:bg-accent-dark'
-                    : 'bg-ink text-white hover:bg-accent'
-                }`}
+                className={`mt-8 w-full ${p.featured ? 'btn' : 'btn-ghost'}`}
               >
                 Get this quote
-                <ArrowRight className="h-4 w-4" />
               </button>
             </article>
           </Reveal>
         ))}
       </div>
 
-      {/* ---------- Starting prices table ---------- */}
-      <Reveal className="mt-16">
-        <div className="rounded-3xl border border-line bg-canvas p-7 sm:p-9">
-          <div className="text-center">
-            <p className="eyebrow text-accent">Starting prices</p>
-            <h3 className="mt-3 font-display text-2xl font-extrabold text-ink">
-              What it costs, up front
-            </h3>
-          </div>
+      {/* ---------- Starting prices ---------- */}
+      <Reveal className="mt-24">
+        <p className="eyebrow text-center">Starting prices</p>
+        <h3 className="mt-5 text-center text-[1.5rem] sm:text-[1.875rem]">
+          What it costs, up front
+        </h3>
+      </Reveal>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PRICE_TABLE.map((group) => (
-              <div
-                key={group.heading}
-                className="flex flex-col rounded-2xl border border-line bg-white p-5"
-              >
-                <h4 className="font-display text-sm font-extrabold uppercase tracking-[0.1em] text-accent-dark">
-                  {group.heading}
-                </h4>
-                <dl className="mt-4 flex-1 space-y-2.5">
-                  {group.rows.map((r) => (
+      <div className="mt-14 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {PRICE_TABLE.map((g, i) => (
+          <Reveal key={g.heading} delay={i * 0.06} className="h-full">
+            <div className="flex h-full flex-col bg-ink px-7 py-8">
+              <h4 className="text-[0.6875rem] uppercase tracking-[0.2em] text-accent">
+                {g.heading}
+              </h4>
+
+              {g.headline ? (
+                <div className="mt-7">
+                  <p className="text-[2rem] font-extralight leading-none text-fg-pure">
+                    {g.headline.value}
+                  </p>
+                  <p className="mt-3 text-[0.6875rem] uppercase tracking-[0.16em] text-muted">
+                    {g.headline.unit}
+                  </p>
+                </div>
+              ) : (
+                <dl className="mt-6 flex-1">
+                  {g.rows.map((r) => (
                     <div
                       key={r.label}
-                      className="flex items-baseline justify-between gap-3 border-b border-dashed border-line pb-2.5 last:border-0 last:pb-0"
+                      className="flex items-baseline justify-between gap-3 border-b border-line py-3 last:border-0"
                     >
-                      <dt className="text-[0.8125rem] text-muted">{r.label}</dt>
-                      <dd className="shrink-0 font-display text-[0.9375rem] font-extrabold text-ink">
+                      <dt className="text-[0.8125rem] font-light text-muted">{r.label}</dt>
+                      <dd className="shrink-0 text-[0.8125rem] font-light text-fg-pure">
                         {r.value}
                       </dd>
                     </div>
                   ))}
                 </dl>
-                {group.note && (
-                  <p className="mt-4 text-xs leading-relaxed text-subtle">{group.note}</p>
-                )}
-              </div>
-            ))}
-          </div>
+              )}
 
-          <p className="mt-7 text-center text-[0.8125rem] text-subtle">
-            Prices are a guide based on a standard property in average condition.
-            We confirm the final figure before any work begins.
-          </p>
-        </div>
+              {g.note && (
+                <p className="mt-auto pt-6 text-[0.75rem] font-light leading-relaxed text-fg/40">
+                  {g.note}
+                </p>
+              )}
+            </div>
+          </Reveal>
+        ))}
+      </div>
+
+      <Reveal delay={0.1}>
+        <p className="mt-10 text-center text-[0.8125rem] font-light text-fg/35">
+          Prices are a guide based on a standard property in average condition.
+          We confirm the final figure before any work begins.
+        </p>
       </Reveal>
     </Section>
   );
