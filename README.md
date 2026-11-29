@@ -1,8 +1,9 @@
 # Purus Clean — single-page site
 
 Marketing site for Purus Clean: commercial and residential cleaning across the
-West Midlands. Single page, instant quote estimator, no backend. Visual design
-Follows the supplied brand kit (black and white, Montserrat); all prices from the Purus Clean price sheet.
+West Midlands. Single page, instant quote estimator, no backend. Follows the
+supplied brand kit (black and white, Montserrat); all prices come from the
+Purus Clean price sheet.
 
 ## Brand
 
