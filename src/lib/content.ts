@@ -57,13 +57,20 @@ export const SERVICE_TILES: ServiceTile[] = [
   },
 ];
 
+/** Full-bleed filmstrip under the opening statement. */
+export const STRIP: { src: string; alt: string }[] = [
+  { src: img('photo-1560448204-e02f11c3d0e2', 900), alt: 'A bright, freshly cleaned lounge' },
+  { src: img('photo-1581578731548-c64695cc6952', 900), alt: 'Cleaning interior glass' },
+  { src: img('photo-1497366754035-f200968a6e72', 900), alt: 'A clean, open-plan workspace' },
+];
+
 /* ---------------------------------------------------------------- *
  * Gallery — purely visual band
  * ---------------------------------------------------------------- */
 
 export const GALLERY: { src: string; alt: string }[] = [
   { src: img('photo-1584622650111-993a426fbf0a', 900), alt: 'A spotless bathroom' },
-  { src: img('photo-1581578731548-c64695cc6952', 900), alt: 'Cleaning interior glass' },
+  { src: img('photo-1522771739844-6a9f6d5f14af', 900), alt: 'A made-up bedroom after a changeover' },
   { src: img('photo-1628177142898-93e36e4e3a50', 900), alt: 'Eco-friendly products in use' },
   { src: img('photo-1598928506311-c55ded91a20c', 900), alt: 'A freshly cleaned living room' },
   { src: img('photo-1586023492125-27b2c045efd7', 900), alt: 'A tidy, styled corner of a room' },
