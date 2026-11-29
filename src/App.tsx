@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
+import Statement from './components/Statement';
 import ServiceTiles from './components/ServiceTiles';
 import Showcase from './components/Showcase';
 import Gallery from './components/Gallery';
@@ -44,6 +45,7 @@ export default function App() {
       */}
       <main>
         <Hero />
+        <Statement />
         <ServiceTiles onSelect={selectService} />
 
         <Showcase
