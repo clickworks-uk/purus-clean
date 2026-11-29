@@ -111,3 +111,14 @@ These are placeholders and need real values:
   sends nothing. Hook up a backend in `Estimator.tsx` (`submit`).
 - **Footer legal links** point at `#`.
 - **Imagery** is Unsplash placeholders; swap for real job photography.
+
+## Deployment
+
+Live at **https://purus-clean.vercel.app** — Vercel project `purus-clean` under
+the Whitehawk Agency team, linked to this GitHub repo with
+`claude/kind-sagan-3dxwwy` as the production branch, so pushes to that branch
+deploy automatically. Framework preset is Vite (`npm run build` → `dist`).
+
+Vercel Authentication is **off**, so the site is publicly viewable. Turn it
+back on in Project Settings → Deployment Protection if you want it gated
+again while the placeholder content is still in place.
