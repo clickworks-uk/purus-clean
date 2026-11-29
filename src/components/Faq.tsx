@@ -8,15 +8,15 @@ export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <Section id="faq" width="narrow">
-      <SectionHeader eyebrow="Questions" title="Before you book" />
+    <Section id="faq" tone="paper" width="narrow">
+      <SectionHeader tone="paper" eyebrow="Questions" title="Before you book" />
 
-      <div className="mt-16 border-t border-line">
+      <div className="mt-16 border-t border-black/16">
         {FAQS.map((f, i) => {
           const isOpen = open === i;
           return (
             <Reveal key={f.q} delay={i * 0.04}>
-              <div className="border-b border-line">
+              <div className="border-b border-black/16">
                 <h3>
                   <button
                     type="button"
@@ -25,16 +25,16 @@ export default function Faq() {
                     className="group flex w-full items-start justify-between gap-8 py-6 text-left"
                   >
                     <span
-                      className={`text-[1.0625rem] font-light transition-colors duration-300 ${
-                        isOpen ? 'text-accent' : 'text-fg-pure group-hover:text-accent'
+                      className={`text-[1.0625rem] font-medium transition-opacity duration-300 ${
+                        isOpen ? 'opacity-100' : 'group-hover:opacity-55'
                       }`}
                     >
                       {f.q}
                     </span>
                     <span
                       aria-hidden
-                      className={`mt-2 text-lg font-extralight leading-none transition-all duration-400 ${
-                        isOpen ? 'rotate-45 text-accent' : 'text-fg/40'
+                      className={`mt-1 text-xl font-light leading-none transition-transform duration-300 ${
+                        isOpen ? 'rotate-45' : ''
                       }`}
                     >
                       +
@@ -47,10 +47,10 @@ export default function Faq() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-2xl pb-7 pr-10 text-[0.9375rem] font-light leading-relaxed text-muted">
+                      <p className="body-copy max-w-2xl pb-8 pr-10 text-[0.9375rem]">
                         {f.a}
                       </p>
                     </motion.div>

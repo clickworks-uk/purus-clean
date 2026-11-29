@@ -1,23 +1,51 @@
+/**
+ * The logo is supplied artwork (docs/brand-guidelines.md): it is placed as a
+ * file, never retyped in Montserrat. Minimum widths from the kit —
+ * primary 180px, wordmark 120px, icon 32px — are enforced here as the
+ * rendered width, and clear space (the height of the capital P) is applied
+ * by the caller via padding.
+ */
+
+type Variant = 'primary' | 'wordmark' | 'icon';
+type Tone = 'white' | 'black';
+
+const MIN_WIDTH: Record<Variant, number> = {
+  primary: 180,
+  wordmark: 120,
+  icon: 32,
+};
+
+/* Intrinsic aspect ratios of the supplied files. */
+const RATIO: Record<Variant, string> = {
+  primary: '1632.3 / 340.3',
+  wordmark: '1632.3 / 180.1',
+  icon: '1 / 1',
+};
+
 interface Props {
-  size?: 'sm' | 'lg';
+  variant?: Variant;
+  /** "white" is the white-on-black artwork; "black" is black-on-white. */
+  tone?: Tone;
+  /** Rendered width in px. Clamped to the kit's minimum for the variant. */
+  width?: number;
   className?: string;
 }
 
-/** Light letterspaced wordmark with a hairline sub-label. */
-export default function Logo({ size = 'sm', className = '' }: Props) {
-  const s =
-    size === 'lg'
-      ? { main: 'text-2xl tracking-[0.24em]', sub: 'text-[0.5625rem] tracking-[0.34em]' }
-      : { main: 'text-base tracking-[0.22em]', sub: 'text-[0.4375rem] tracking-[0.3em]' };
-
+export default function Logo({
+  variant = 'wordmark',
+  tone = 'white',
+  width,
+  className = '',
+}: Props) {
+  const w = Math.max(width ?? MIN_WIDTH[variant], MIN_WIDTH[variant]);
   return (
-    <span className={`inline-flex flex-col leading-none ${className}`}>
-      <span className={`font-display font-light uppercase text-fg-pure ${s.main}`}>
-        Purus<span className="font-semibold"> Clean</span>
-      </span>
-      <span className={`mt-1.5 font-display font-normal uppercase text-accent ${s.sub}`}>
-        Professional cleaning services
-      </span>
-    </span>
+    <img
+      src={`/brand/purus-clean-${variant}-${tone}.svg`}
+      alt="Purus Clean"
+      width={w}
+      style={{ width: w, aspectRatio: RATIO[variant] }}
+      className={`block h-auto ${className}`}
+      draggable={false}
+    />
   );
 }

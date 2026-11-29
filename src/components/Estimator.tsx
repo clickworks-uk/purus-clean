@@ -147,8 +147,9 @@ export default function Estimator({ preset }: Props) {
       };
 
   return (
-    <Section id="quote" width="wide" raised>
+    <Section id="quote" tone="paper" width="wide">
       <SectionHeader
+        tone="paper"
         eyebrow="Instant estimate"
         title="Build your quote in under a minute"
         lede="Answer a few questions and watch the price update as you go. Built on our published rates — no sign-up, no sales call to find out what it costs."
@@ -156,7 +157,7 @@ export default function Estimator({ preset }: Props) {
 
       <div className="mt-14 grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-8">
         {/* ============ Wizard ============ */}
-        <div className="border border-line bg-ink p-7 sm:p-10">
+        <div className="min-w-0 border border-black/16 p-7 sm:p-10">
           {/* Progress */}
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-2">
             {steps.map((s, i) => {
@@ -170,19 +171,19 @@ export default function Estimator({ preset }: Props) {
                     disabled={i > clampedStep}
                     className={`flex items-center gap-2.5 py-1.5 text-[0.6875rem] uppercase tracking-[0.16em] transition-colors ${
                       active
-                        ? 'text-accent'
+                        ? 'opacity-100'
                         : done
-                          ? 'text-fg/70 hover:text-accent'
-                          : 'text-fg/30'
+                          ? 'opacity-70 hover:opacity-100'
+                          : 'opacity-35'
                     }`}
                   >
                     <span
                       className={`grid h-5 w-5 place-items-center rounded-full text-[0.625rem] font-bold ${
                         active
-                          ? 'border border-accent text-accent'
+                          ? 'border border-ink bg-ink text-paper'
                           : done
-                            ? 'border border-accent/50 text-accent/70'
-                            : 'border border-line text-fg/30'
+                            ? 'border border-ink'
+                            : 'border border-black/16'
                       }`}
                     >
                       {done ? <Check className="h-3 w-3" strokeWidth={3.5} /> : i + 1}
@@ -190,7 +191,7 @@ export default function Estimator({ preset }: Props) {
                     {s.label}
                   </button>
                   {i < steps.length - 1 && (
-                    <span aria-hidden className="hidden h-px w-5 bg-line sm:block" />
+                    <span aria-hidden className="hidden h-px w-5 bg-black/16 sm:block" />
                   )}
                 </li>
               );
@@ -270,16 +271,16 @@ export default function Estimator({ preset }: Props) {
                           onClick={() => setBedrooms(n)}
                           className={`border px-3 py-5 text-center transition-all duration-300 ${
                             bedrooms === n
-                              ? 'border-accent bg-accent/10 text-fg-pure'
-                              : 'border-line text-fg/70 hover:border-accent/50'
+                              ? 'border-ink bg-ink text-paper'
+                              : 'border-black/16 hover:border-ink'
                           }`}
                         >
-                          <span className="block text-xl font-extralight">
+                          <span className="block text-xl font-medium">
                             {n === 5 ? '5+' : n}
                           </span>
                           <span
                             className={`mt-1.5 block text-[0.625rem] uppercase tracking-[0.14em] ${
-                              bedrooms === n ? 'text-accent' : 'text-fg/30'
+                              bedrooms === n ? 'opacity-80' : 'opacity-50'
                             }`}
                           >
                             {n === 5 ? 'survey' : n === 1 ? 'bedroom' : 'bedrooms'}
@@ -312,7 +313,7 @@ export default function Estimator({ preset }: Props) {
                         suffix={cleaners === 1 ? 'cleaner' : 'cleaners'}
                         onChange={setCleaners}
                       />
-                      <p className="flex items-start gap-2.5 border-l border-accent/50 py-1 pl-4 text-[0.8125rem] font-light leading-relaxed text-accent/85">
+                      <p className="body-copy flex items-start gap-2.5 border-l border-ink py-1 pl-4 text-[0.875rem]">
                         <Info className="mt-0.5 h-4 w-4 shrink-0" />
                         Two cleaners for half the time costs the same and gets you
                         your space back sooner.
@@ -326,7 +327,7 @@ export default function Estimator({ preset }: Props) {
                     legend="Tell us about the job"
                     hint="Carpet and upholstery work is priced on rooms and fabric."
                   >
-                    <p className="border-l border-line py-1 pl-5 text-[0.9375rem] font-light leading-relaxed text-muted">
+                    <p className="body-copy border-l border-black/16 py-1 pl-5 text-[0.9375rem]">
                       We do not publish a fixed rate for this one because the
                       price depends on the number of rooms, the fabric and the
                       condition. Carry on to the next step and we will come back
@@ -406,7 +407,7 @@ export default function Estimator({ preset }: Props) {
                         />
                         <div className="sm:col-span-2">
                           <label className="block">
-                            <span className="mb-1 block text-[0.625rem] uppercase tracking-[0.2em] text-fg/40">
+                            <span className="mb-1 block text-xs font-medium uppercase tracking-[0.18em]">
                               Anything we should know?
                             </span>
                             <textarea
@@ -416,7 +417,7 @@ export default function Estimator({ preset }: Props) {
                                 setDetails({ ...details, notes: e.target.value })
                               }
                               placeholder="Parking, pets, access, problem areas…"
-                              className="w-full resize-none border-0 border-b border-line bg-transparent px-0 py-3 text-[0.9375rem] font-light text-fg placeholder:text-fg/30 focus:border-accent focus:outline-none"
+                              className="w-full resize-none border-0 border-b border-black/16 bg-transparent px-0 py-3 text-[0.9375rem] font-light text-ink placeholder:text-black/40 focus:border-ink focus:outline-none"
                             />
                           </label>
                         </div>
@@ -424,12 +425,12 @@ export default function Estimator({ preset }: Props) {
 
                       <button
                         type="submit"
-                        className="btn mt-10 w-full"
+                        className="btn btn-on-paper mt-10 w-full"
                       >
                         Send my quote request
                         <ArrowRight className="h-[18px] w-[18px]" />
                       </button>
-                      <p className="mt-4 text-center text-[0.75rem] font-light text-fg/35">
+                      <p className="body-copy mt-4 text-center text-[0.8125rem]">
                         No obligation. We reply within two working hours.
                       </p>
                     </Field>
@@ -437,16 +438,16 @@ export default function Estimator({ preset }: Props) {
                 )}
 
                 {current.key === 'details' && submitted && (
-                  <div className="border border-accent/40 px-8 py-12 text-center">
-                    <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-accent text-accent">
+                  <div className="border border-black/16 px-8 py-14 text-center">
+                    <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-ink">
                       <CalendarCheck className="h-7 w-7" strokeWidth={2.2} />
                     </span>
-                    <h3 className="mt-7 text-2xl font-light">
+                    <h3 className="mt-7 text-2xl">
                       Thanks, {details.name.split(' ')[0] || 'there'} — that is on its way.
                     </h3>
-                    <p className="mx-auto mt-5 max-w-md text-[0.9375rem] font-light leading-relaxed text-muted">
+                    <p className="body-copy mx-auto mt-5 max-w-md">
                       We have your {svc.short.toLowerCase()} enquiry for{' '}
-                      <strong className="text-fg-pure">
+                      <strong className="font-medium">
                         {details.postcode.toUpperCase()}
                       </strong>
                       . One of the team will confirm your slot and the final price
@@ -459,7 +460,7 @@ export default function Estimator({ preset }: Props) {
                         setDetails(EMPTY_DETAILS);
                         setStep(0);
                       }}
-                      className="btn-ghost mt-9"
+                      className="btn btn-ghost-paper mt-9"
                     >
                       Start another quote
                     </button>
@@ -471,24 +472,24 @@ export default function Estimator({ preset }: Props) {
 
           {/* Nav buttons */}
           {!submitted && (
-            <div className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-7">
+            <div className="mt-10 flex items-center justify-between gap-4 border-t border-black/16 pt-7">
               <button
                 type="button"
                 onClick={() => go(-1)}
                 disabled={clampedStep === 0}
-                className="inline-flex items-center gap-2 text-[0.6875rem] uppercase tracking-[0.2em] text-muted transition-colors enabled:hover:text-accent disabled:opacity-30"
+                className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] transition-opacity enabled:hover:opacity-55 disabled:opacity-30"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back
               </button>
-              <span className="text-[0.6875rem] uppercase tracking-[0.18em] text-fg/30">
+              <span className="text-xs font-medium uppercase tracking-[0.16em] opacity-70">
                 Step {clampedStep + 1} of {steps.length}
               </span>
               {!isLast ? (
                 <button
                   type="button"
                   onClick={() => go(1)}
-                  className="btn-ghost"
+                  className="btn btn-ghost-paper"
                 >
                   Continue
                   <ArrowRight className="h-4 w-4" />
@@ -501,11 +502,11 @@ export default function Estimator({ preset }: Props) {
         </div>
 
         {/* ============ Live quote panel ============ */}
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="border border-line bg-ink">
-            <div className="border-b border-line px-8 py-6">
+        <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+          <div className="bg-ink text-paper">
+            <div className="border-b border-white/22 px-8 py-7">
               <p className="eyebrow">Your estimate</p>
-              <p className="mt-3 text-[0.9375rem] font-light text-fg-pure">
+              <p className="body-copy mt-3 text-[0.9375rem]">
                 {svc.name}
               </p>
             </div>
@@ -513,40 +514,40 @@ export default function Estimator({ preset }: Props) {
             <div className="px-7 py-7">
               {quote.requiresSurvey ? (
                 <>
-                  <p className="text-[2rem] font-extralight text-fg-pure">
+                  <p className="text-[1.75rem] font-medium">
                     Let&apos;s talk
                   </p>
-                  <p className="mt-5 text-[0.875rem] font-light leading-relaxed text-muted">
+                  <p className="body-copy mt-5 text-[0.875rem]">
                     {quote.surveyReason}
                   </p>
                 </>
               ) : (
                 <>
                   <div className="flex items-end gap-2">
-                    <span className="text-[3.25rem] font-extralight leading-none tracking-tight text-fg-pure">
+                    <span className="text-[3rem] font-medium leading-none">
                       £{quote.total}
                       {quote.totalMax && quote.totalMax !== quote.total && (
-                        <span className="text-fg/40">–{quote.totalMax}</span>
+                        <span className="opacity-55">–{quote.totalMax}</span>
                       )}
                     </span>
-                    <span className="pb-2 text-[0.6875rem] uppercase tracking-[0.16em] text-muted">
+                    <span className="pb-2 text-xs font-medium uppercase tracking-[0.14em]">
                       {quote.unit}
                     </span>
                   </div>
                   {quote.secondary && (
-                    <p className="mt-4 text-[0.8125rem] font-light text-accent">
+                    <p className="body-copy mt-4 text-[0.8125rem]">
                       {quote.secondary}
                     </p>
                   )}
 
-                  <dl className="mt-9 space-y-3.5 border-t border-line pt-7">
+                  <dl className="mt-9 space-y-3.5 border-t border-white/22 pt-7">
                     {quote.lines.map((l) => (
                       <div
                         key={l.label}
                         className="flex items-baseline justify-between gap-4 text-sm"
                       >
-                        <dt className="font-light text-muted">{l.label}</dt>
-                        <dd className="shrink-0 font-light text-fg-pure">
+                        <dt className="body-copy text-[0.875rem]">{l.label}</dt>
+                        <dd className="shrink-0 text-[0.875rem] font-medium">
                           {l.value}
                         </dd>
                       </div>
@@ -555,22 +556,22 @@ export default function Estimator({ preset }: Props) {
                 </>
               )}
 
-              <ul className="mt-9 space-y-3 border-t border-line pt-7">
+              <ul className="mt-9 space-y-3 border-t border-white/22 pt-7">
                 {[
                   'Eco-friendly products included',
                   'DBS-checked, insured cleaners',
                   'No obligation — cancel any time',
                 ].map((t) => (
-                  <li key={t} className="flex items-center gap-3 text-[0.8125rem] font-light text-muted">
-                    <span aria-hidden className="h-px w-3 shrink-0 bg-accent" />
+                  <li key={t} className="body-copy flex items-center gap-3 text-[0.875rem]">
+                    <span aria-hidden className="h-px w-3 shrink-0 bg-white" />
                     {t}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="border-t border-line px-8 py-6">
-              <p className="text-[0.75rem] font-light leading-relaxed text-fg/35">
+            <div className="border-t border-white/22 px-8 py-6">
+              <p className="body-copy text-[0.8125rem]">
                 <PhoneCall className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 An estimate based on our published rates. We confirm the final
                 price once we know the size and condition of the property.
@@ -598,10 +599,10 @@ function Field({
 }) {
   return (
     <fieldset>
-      <legend className="text-[1.375rem] font-light text-fg-pure">
+      <legend className="text-[1.375rem] font-medium">
         {legend}
       </legend>
-      {hint && <p className="mt-3 text-[0.875rem] font-light text-muted">{hint}</p>}
+      {hint && <p className="body-copy mt-3 text-[0.9375rem]">{hint}</p>}
       <div className="mt-5">{children}</div>
     </fieldset>
   );
@@ -627,28 +628,28 @@ function Choice({
       aria-pressed={selected}
       className={`flex items-center gap-4 border p-5 text-left transition-all duration-300 ${
         selected
-          ? 'border-accent bg-accent/[0.07]'
-          : 'border-line hover:border-accent/50'
+          ? 'border-ink bg-ink text-paper'
+          : 'border-black/16 hover:border-ink'
       }`}
     >
       {icon && (
         <span
           className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${
-            selected ? 'text-accent' : 'text-fg/45'
+            selected ? 'opacity-100' : 'opacity-55'
           }`}
         >
           {icon}
         </span>
       )}
       <span className="min-w-0 flex-1">
-        <span className="block text-[0.9375rem] font-light text-fg-pure">
+        <span className="block text-[0.9375rem] font-medium">
           {title}
         </span>
-        {sub && <span className="mt-1.5 block text-[0.8125rem] font-light text-muted">{sub}</span>}
+        {sub && <span className="mt-1.5 block text-[0.875rem] font-light">{sub}</span>}
       </span>
       <span
         className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border transition-colors ${
-          selected ? 'border-accent text-accent' : 'border-line'
+          selected ? 'border-paper' : 'border-black/16'
         }`}
       >
         {selected && <Check className="h-3 w-3" strokeWidth={4} />}
@@ -673,10 +674,10 @@ function Stepper({
   onChange: (n: number) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 border border-line p-5">
+    <div className="flex items-center justify-between gap-4 border border-black/16 p-5">
       <div>
-        <p className="text-[0.9375rem] font-light text-fg-pure">{label}</p>
-        <p className="mt-1.5 text-[0.8125rem] font-light text-fg/35">
+        <p className="text-[0.9375rem] font-medium">{label}</p>
+        <p className="body-copy mt-1.5 text-[0.875rem]">
           {value} {suffix}
         </p>
       </div>
@@ -688,7 +689,7 @@ function Stepper({
         >
           <Minus className="h-4 w-4" strokeWidth={2.6} />
         </StepBtn>
-        <span className="w-9 text-center text-lg font-extralight text-accent">
+        <span className="w-9 text-center text-lg font-medium">
           {value}
         </span>
         <StepBtn
@@ -720,7 +721,7 @@ function StepBtn({
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className="grid h-9 w-9 place-items-center border border-line text-fg/70 transition-colors enabled:hover:border-accent enabled:hover:text-accent disabled:opacity-30"
+      className="grid h-9 w-9 place-items-center border border-black/16 transition-colors enabled:hover:border-ink enabled:hover:bg-ink enabled:hover:text-paper disabled:opacity-30"
     >
       {children}
     </button>
@@ -751,9 +752,9 @@ function Input({
 }) {
   return (
     <label className={`block ${className}`}>
-      <span className="mb-1 block text-[0.625rem] uppercase tracking-[0.2em] text-fg/40">
+      <span className="mb-1 block text-xs font-medium uppercase tracking-[0.18em]">
         {label}
-        {required && <span className="ml-1 text-accent">*</span>}
+        {required && <span className="ml-1">*</span>}
       </span>
       <input
         type={type}
@@ -761,13 +762,13 @@ function Input({
         required={required}
         aria-invalid={invalid || undefined}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full border-0 border-b bg-transparent px-0 py-3 text-[0.9375rem] font-light text-fg placeholder:text-fg/30 focus:outline-none ${
-          invalid ? 'border-red-400' : 'border-line focus:border-accent'
+        className={`w-full border-0 border-b bg-transparent px-0 py-3 text-[0.9375rem] font-light text-ink placeholder:text-black/40 focus:outline-none ${
+          invalid ? 'border-red-600' : 'border-black/16 focus:border-ink'
         }`}
         {...rest}
       />
       {invalid && (
-        <span className="mt-2 block text-[0.75rem] font-light text-red-400">
+        <span className="mt-2 block text-[0.8125rem] font-light text-red-600">
           {error ?? `Please enter your ${label.toLowerCase()}`}
         </span>
       )}

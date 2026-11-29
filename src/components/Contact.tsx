@@ -3,9 +3,9 @@ import { SERVICES } from '../lib/pricing';
 import Reveal from './Reveal';
 
 const METHODS = [
-  { label: 'Call us', detail: "We'll be happy to help" },
-  { label: 'WhatsApp', detail: 'Quick and easy quotes' },
-  { label: 'Email us', detail: 'Send us your enquiry' },
+  { label: 'Call us', detail: 'We will be happy to help.' },
+  { label: 'WhatsApp', detail: 'Quick and easy quotes.' },
+  { label: 'Email us', detail: 'Send us your enquiry.' },
 ];
 
 export default function Contact() {
@@ -29,59 +29,54 @@ export default function Contact() {
   };
 
   const field =
-    'w-full border-0 border-b border-line bg-transparent px-0 py-3.5 text-[0.9375rem] font-light text-fg placeholder:text-fg/30 focus:border-accent focus:outline-none';
+    'w-full border-0 border-b border-black/16 bg-transparent px-0 py-3.5 text-[0.9375rem] font-light text-ink placeholder:text-black/40 focus:border-ink focus:outline-none';
 
   return (
-    <section id="contact" className="scroll-mt-20 bg-ink px-6 py-24 sm:px-10 lg:py-32">
+    <section id="contact" className="scroll-mt-20 bg-paper px-6 py-24 text-ink sm:px-10 lg:py-32">
       <div className="mx-auto w-full max-w-[1400px]">
         <Reveal className="text-center">
           <p className="eyebrow">Get in touch</p>
-          <h2 className="mt-6 text-[1.875rem] sm:text-[2.5rem] lg:text-[2.875rem]">
+          <h2 className="mt-6 text-[1.875rem] sm:text-[2.375rem] lg:text-[2.75rem]">
             Request a free quote
           </h2>
-          <p className="mx-auto mt-7 max-w-xl text-[0.9375rem] font-light leading-relaxed text-muted">
-            Have a question or need a price? Send us the details and we&apos;ll
-            come back to you as soon as possible.
+          <p className="body-copy mx-auto mt-6 max-w-xl">
+            Tell us what you need and we will come back to you with a price and
+            a date.
           </p>
+          <span aria-hidden className="mx-auto mt-8 block h-px w-14 bg-black/16" />
         </Reveal>
 
         <div className="mt-20 grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          {/* Contact methods */}
           <Reveal>
             <ul className="space-y-10">
               {METHODS.map((m) => (
-                <li key={m.label} className="border-t border-line pt-6">
-                  <p className="text-[0.6875rem] uppercase tracking-[0.22em] text-accent">
+                <li key={m.label} className="border-t border-black/16 pt-6">
+                  <p className="text-xs font-medium uppercase tracking-[0.2em]">
                     {m.label}
                   </p>
-                  <p className="mt-3 text-[0.9375rem] font-light text-muted">
-                    {m.detail}
-                  </p>
+                  <p className="body-copy mt-3 text-[0.9375rem]">{m.detail}</p>
                 </li>
               ))}
-              <li className="border-t border-line pt-6">
-                <p className="text-[0.6875rem] uppercase tracking-[0.22em] text-accent">
+              <li className="border-t border-black/16 pt-6">
+                <p className="text-xs font-medium uppercase tracking-[0.2em]">
                   Area covered
                 </p>
-                <p className="mt-3 text-[0.9375rem] font-light text-muted">
-                  Birmingham, Solihull, Wolverhampton &amp; the wider West
-                  Midlands
+                <p className="body-copy mt-3 text-[0.9375rem]">
+                  Birmingham, Solihull, Wolverhampton and the wider West
+                  Midlands.
                 </p>
               </li>
             </ul>
           </Reveal>
 
-          {/* Form */}
-          <Reveal delay={0.1}>
+          <Reveal delay={0.08}>
             {sent ? (
-              <div className="border border-accent/40 px-8 py-14 text-center">
+              <div className="border border-black/16 px-8 py-16 text-center">
                 <p className="eyebrow">Message sent</p>
-                <h3 className="mt-6 text-2xl font-light">
-                  Thank you, {form.name.split(' ')[0]}.
-                </h3>
-                <p className="mx-auto mt-5 max-w-md text-[0.9375rem] font-light leading-relaxed text-muted">
-                  We have your enquiry and will come back to you as soon as
-                  possible.
+                <h3 className="mt-6 text-2xl">Thank you, {form.name.split(' ')[0]}.</h3>
+                <p className="body-copy mx-auto mt-5 max-w-md">
+                  We have your enquiry and will come back to you as soon as we
+                  can.
                 </p>
                 <button
                   type="button"
@@ -89,7 +84,7 @@ export default function Contact() {
                     setSent(false);
                     setForm({ name: '', email: '', phone: '', service: '', message: '' });
                   }}
-                  className="btn-ghost mt-10"
+                  className="btn btn-ghost-paper mt-10"
                 >
                   Send another
                 </button>
@@ -126,14 +121,14 @@ export default function Contact() {
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   />
                   <select
-                    className={`${field} ${form.service ? 'text-fg' : 'text-fg/30'}`}
+                    className={field}
                     aria-label="Service required"
                     value={form.service}
                     onChange={(e) => setForm({ ...form, service: e.target.value })}
                   >
                     <option value="">Service required</option>
                     {SERVICES.map((s) => (
-                      <option key={s.id} value={s.id} className="bg-card text-fg">
+                      <option key={s.id} value={s.id}>
                         {s.name}
                       </option>
                     ))}
@@ -148,11 +143,11 @@ export default function Contact() {
                   />
                 </div>
 
-                <button type="submit" className="btn mt-12 w-full sm:w-auto">
-                  Send Message
+                <button type="submit" className="btn btn-on-paper mt-12 w-full sm:w-auto">
+                  Send message
                 </button>
                 {!ok && (form.name || form.email) && (
-                  <p className="mt-4 text-[0.75rem] font-light text-accent/80">
+                  <p className="body-copy mt-4 text-[0.8125rem]">
                     Please add your name and a valid email address.
                   </p>
                 )}

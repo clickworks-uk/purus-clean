@@ -2,28 +2,32 @@
 
 Marketing site for Purus Clean: commercial and residential cleaning across the
 West Midlands. Single page, instant quote estimator, no backend. Visual design
-modelled on contello.co.uk; all prices from the Purus Clean price sheet.
+Follows the supplied brand kit (black and white, Montserrat); all prices from the Purus Clean price sheet.
 
-## Design reference
+## Brand
 
-The visual system is modelled on **contello.co.uk**, with its tokens sampled
-from the live site rather than eyeballed:
+The site follows the supplied brand kit, kept in `docs/brand-guidelines.md`.
 
-| | Value |
+| | Rule |
 | --- | --- |
-| Background | `#09090B` (`240 10% 4%`) |
-| Card / raised | `#0E0E11`, `rgba(255,255,255,0.035)` |
-| Foreground | `#F2F2F2`, headings `#FFFFFF` |
-| Accent | `#C2A470` — muted champagne, not gold |
-| Muted text | `#94949E` |
-| Border | `#242428` |
-| Headings | Manrope **300**, `-0.025em` tracking |
-| Eyebrows | 12px / 400 / `0.2em` tracking, uppercase, accent |
-| Buttons | Square (0 radius), 1px outline, uppercase, `0.2em` tracking |
-| Section rhythm | 128px vertical padding; full-bleed bands at 80vh |
+| Colour | Black `#000000` and white `#FFFFFF` **only** — no accent, tints or gradients |
+| Hierarchy | Alternating solid black and solid white sections, plus space |
+| Type | Montserrat **500** headings, labels, buttons · **300** body |
+| Light weight | Never below 14px; small white-on-black uses 500 |
+| Logo | Supplied artwork in `public/brand`, placed never retyped |
+| Minimum widths | Primary 180px · wordmark 120px · icon 32px |
+| Clear space | The height of the capital P on every side |
+| Imagery | Black and white only; copy never sits on a photo without a solid panel |
+| Voice | Plain, direct, UK English, sentence-case headings |
 
-These live in `@theme` in `src/index.css`. The light-teal palette from the
-original brief was dropped because it conflicts with the reference.
+Tokens live in `@theme` in `src/index.css`. `Logo.tsx` places the artwork and
+clamps to the kit's minimum widths. Photographs carry `.photo-bw`
+(`grayscale(1)`), and hero and band copy sits in a solid black block rather
+than on a scrim.
+
+**One documented departure:** hairline rules and field underlines use the
+opposite colour at low alpha, so a 1px divider reads as a divider. All text
+and all area fills stay pure `#000` / `#FFF`.
 
 > **Naming caution:** do not add a theme colour whose name collides with a
 > built-in utility (e.g. `--color-base` makes `text-base` a *colour* rather
@@ -34,7 +38,7 @@ original brief was dropped because it conflicts with the reference.
 - Vite + React 19 + TypeScript (strict)
 - Tailwind CSS v4 (`@theme` tokens in `src/index.css`)
 - `lucide-react` icons, `framer-motion` scroll reveals
-- Manrope (display + body) via Google Fonts
+- Montserrat (500 / 300) via Google Fonts
 
 ## Run
 
@@ -99,26 +103,18 @@ photography — measured at 15.8:1 worst case, well past WCAG AA.
 
 ## Before going live
 
-These are placeholders and need real values:
-
-- **Testimonials** (`REVIEWS` in `src/lib/content.ts`) — illustrative copy, not
-  real customer feedback.
-- **Headline stats** (`REVIEW_STATS`) — the 4.9/5 rating, "200+ cleans" and
-  "2 hrs reply time" are unverified, and the 4.9/5 also appears in `Hero.tsx`.
-- **Contact details** — the CTA band lists Call / WhatsApp / Email as labels
-  with no numbers or addresses behind them (`CtaBanner.tsx`).
-- **Quote submission** — the form validates and shows a confirmation, but
-  sends nothing. Hook up a backend in `Estimator.tsx` (`submit`).
+- **Contact details** — the Call / WhatsApp / Email entries are labels with no
+  numbers or addresses behind them (`Contact.tsx`).
+- **Quote submission** — both forms validate and confirm, but send nothing.
+  Hook up a backend in `Estimator.tsx` (`submit`) and `Contact.tsx` (`submit`).
 - **Footer legal links** point at `#`.
-- **Imagery** is Unsplash placeholders; swap for real job photography.
-
-## Deployment
-
-Live at **https://purus-clean.vercel.app** — Vercel project `purus-clean` under
-the Whitehawk Agency team, linked to this GitHub repo with
-`claude/kind-sagan-3dxwwy` as the production branch, so pushes to that branch
-deploy automatically. Framework preset is Vite (`npm run build` → `dist`).
-
-Vercel Authentication is **off**, so the site is publicly viewable. Turn it
-back on in Project Settings → Deployment Protection if you want it gated
-again while the placeholder content is still in place.
+- **Imagery** is Unsplash placeholders rendered in greyscale. The kit asks for
+  black-and-white photography of real finished spaces and real staff, with
+  permission — swap these for real job photography.
+- **Reviews** — there is deliberately no testimonials section. The kit says to
+  state only accreditations, insurance, guarantees and reviews that are real
+  and current, so the invented testimonials and the 4.9/5 / 200+ cleans
+  figures were removed. Add a reviews section once there are real ones.
+- **Claims to confirm** — "insured", "DBS-checked" and "eco-friendly" appear
+  throughout and came from the brief and the price sheet. Confirm they are
+  accurate and current before launch.

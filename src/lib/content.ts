@@ -22,8 +22,6 @@ export interface Package {
   featured?: boolean;
   /** Estimator service this tier maps to. */
   service: ServiceId;
-  image: string;
-  icon: 'brush' | 'sparkles' | 'crown';
 }
 
 export const PACKAGES: Package[] = [
@@ -47,8 +45,6 @@ export const PACKAGES: Package[] = [
     bestFor: 'Homes, regular clients, Airbnb properties and small offices.',
     footnote: 'Minimum booking: 2 hours',
     service: 'regular',
-    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=72',
-    icon: 'brush',
   },
   {
     n: '02',
@@ -71,8 +67,6 @@ export const PACKAGES: Package[] = [
       'One-off cleans, spring cleans and properties needing extra attention.',
     featured: true,
     service: 'deep',
-    image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=72',
-    icon: 'sparkles',
   },
   {
     n: '03',
@@ -94,8 +88,6 @@ export const PACKAGES: Package[] = [
     bestFor:
       'End-of-tenancy properties, landlords, tenants, Airbnb properties and people moving home.',
     service: 'tenancy',
-    image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=72',
-    icon: 'crown',
   },
 ];
 
@@ -103,21 +95,18 @@ export const PACKAGES: Package[] = [
 export const PRICE_TABLE: {
   heading: string;
   note?: string;
-  icon: 'home' | 'sparkles' | 'key' | 'building';
   /** Shown large instead of rows, for the hourly entries. */
   headline?: { value: string; unit: string };
   rows: { label: string; value: string }[];
 }[] = [
   {
     heading: 'Regular cleaning',
-    icon: 'home',
     headline: { value: '£20', unit: 'per hour, per cleaner' },
     note: 'Minimum booking: 2 hours',
     rows: [],
   },
   {
     heading: 'Deep cleaning',
-    icon: 'sparkles',
     rows: [
       { label: '1 bedroom', value: 'From £250' },
       { label: '2 bedrooms', value: 'From £300' },
@@ -127,7 +116,6 @@ export const PRICE_TABLE: {
   },
   {
     heading: 'End-of-tenancy cleaning',
-    icon: 'key',
     rows: [
       { label: '1 bedroom', value: 'From £250' },
       { label: '2 bedrooms', value: 'From £300' },
@@ -137,7 +125,6 @@ export const PRICE_TABLE: {
   },
   {
     heading: 'Commercial & office',
-    icon: 'building',
     note: 'Weekly and monthly contract packages available',
     headline: { value: '£20–£30+', unit: 'per cleaner, per hour' },
     rows: [],
@@ -253,49 +240,6 @@ export const FAQS: Faq[] = [
     q: 'Do you clean Airbnb and rental changeovers?',
     a: 'Regularly. The Standard package suits routine changeovers, and the Premium move-in / move-out package is built for full turnarounds between tenancies.',
   },
-];
-
-export interface Review {
-  quote: string;
-  name: string;
-  role: string;
-  location: string;
-}
-
-/**
- * PLACEHOLDER testimonials — illustrative copy, not real customer
- * feedback. Replace with genuine reviews before going live.
- */
-export const REVIEWS: Review[] = [
-  {
-    quote:
-      'We moved our three floors over to Purus after two years of chasing a previous contractor. Nine months in and I have not had to send a single complaint email.',
-    name: 'Rachel Okonjo',
-    role: 'Office Manager',
-    location: 'Birmingham',
-  },
-  {
-    quote:
-      'The end-of-tenancy clean got our full deposit back with no deductions at all. The agent actually asked who we had used.',
-    name: 'Tom Bradshaw',
-    role: 'Tenant',
-    location: 'Solihull',
-  },
-  {
-    quote:
-      'Same cleaner every fortnight for over a year. She knows the house, knows what matters to us, and the price has never moved.',
-    name: 'Priya Shah',
-    role: 'Homeowner',
-    location: 'Wolverhampton',
-  },
-];
-
-/** PLACEHOLDER headline figures — confirm before publishing. */
-export const REVIEW_STATS = [
-  { value: '4.9/5', label: 'Average rating' },
-  { value: '200+', label: 'Cleans completed' },
-  { value: '100%', label: 'Satisfaction guarantee' },
-  { value: '2 hrs', label: 'Average reply time' },
 ];
 
 export const CONTACT = {

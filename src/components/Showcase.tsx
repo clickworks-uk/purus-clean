@@ -9,13 +9,13 @@ interface Props {
   body: string;
   ctaLabel: string;
   ctaHref: string;
-  /** Flip the overlay so consecutive sections do not feel identical. */
-  align?: 'center' | 'left';
+  /** Which side the solid panel sits on. */
+  side?: 'left' | 'right';
 }
 
 /**
- * Full-bleed image band with centred overlay copy — the reference
- * site's signature section at 80vh.
+ * Full-bleed greyscale photograph with the copy in a solid black panel —
+ * the kit's rule for text over imagery.
  */
 export default function Showcase({
   id,
@@ -26,41 +26,27 @@ export default function Showcase({
   body,
   ctaLabel,
   ctaHref,
-  align = 'center',
+  side = 'left',
 }: Props) {
-  const centred = align === 'center';
   return (
     <section
       id={id}
-      className="relative flex h-[80vh] min-h-[520px] w-full items-center overflow-hidden"
+      className="relative w-full overflow-hidden bg-ink"
     >
-      <img src={image} alt={alt} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-      <div aria-hidden className="absolute inset-0 bg-ink/55" />
-      <div
-        aria-hidden
-        className={`absolute inset-0 ${
-          centred
-            ? 'bg-[radial-gradient(64%_58%_at_50%_50%,rgba(9,9,11,0.88)_0%,rgba(9,9,11,0.7)_52%,transparent_88%)]'
-            : 'bg-gradient-to-r from-ink via-ink/80 to-ink/5'
-        }`}
-      />
+      <img src={image} alt={alt} className="photo-bw absolute inset-0 h-full w-full object-cover" loading="lazy" />
 
       <div
-        className={`relative z-10 mx-auto w-full max-w-[1400px] px-6 sm:px-10 ${
-          centred ? 'text-center' : ''
+        className={`relative mx-auto flex min-h-[80vh] w-full max-w-[1400px] items-center px-6 py-24 sm:px-10 ${
+          side === 'right' ? 'justify-end' : ''
         }`}
       >
-        <Reveal className={centred ? 'mx-auto max-w-3xl' : 'max-w-xl'}>
+        <Reveal className="w-full max-w-xl bg-ink px-8 py-12 sm:px-12">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-6 text-[2rem] sm:text-5xl lg:text-[3.5rem]">{title}</h2>
-          <p
-            className={`mt-7 text-[0.9375rem] font-light leading-relaxed text-fg/85 ${
-              centred ? 'mx-auto max-w-2xl' : ''
-            }`}
-          >
-            {body}
-          </p>
-          <a href={ctaHref} className="btn-ghost mt-10">
+          <h2 className="mt-6 text-[1.75rem] sm:text-[2.25rem] lg:text-[2.625rem]">
+            {title}
+          </h2>
+          <p className="body-copy mt-6">{body}</p>
+          <a href={ctaHref} className="btn btn-ghost-ink mt-9">
             {ctaLabel}
           </a>
         </Reveal>
