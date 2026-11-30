@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FAQS } from '../lib/content';
+import { EASE, SPEED } from '../lib/motion';
 import Reveal from './Reveal';
 
 interface Props {
@@ -37,12 +38,12 @@ export default function Faq({ headless = false }: Props) {
                       aria-expanded={isOpen}
                       className="group flex w-full items-center justify-between gap-8 py-6 text-left sm:py-7"
                     >
-                      <span className="text-[1.0625rem] font-light leading-snug transition-colors duration-300 group-hover:text-accent sm:text-[1.25rem]">
+                      <span className="text-[1.0625rem] font-light leading-snug transition-colors duration-700 group-hover:text-accent sm:text-[1.25rem]">
                         {f.q}
                       </span>
                       <span
                         aria-hidden
-                        className={`grid h-10 w-10 shrink-0 place-items-center rounded-full bg-fg-pure text-ink transition-transform duration-400 ${
+                        className={`grid h-10 w-10 shrink-0 place-items-center rounded-full bg-fg-pure text-ink transition-transform duration-700 ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                       >
@@ -57,7 +58,7 @@ export default function Faq({ headless = false }: Props) {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.38 * SPEED, ease: EASE }}
                         className="overflow-hidden"
                       >
                         <p className="max-w-3xl pb-7 pr-14 text-[0.9375rem] font-light leading-relaxed text-muted">

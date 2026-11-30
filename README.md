@@ -19,6 +19,13 @@ Dark editorial theme with the brand kit's logo artwork.
 
 Tokens live in `@theme` in `src/index.css`.
 
+**Motion:** `src/lib/motion.ts` holds a single `SPEED` multiplier (currently
+`1.7`) that scales every scroll reveal's duration and stagger. Raise it to
+make the site calmer, lower it to make it snappier — one number moves the
+whole site together. CSS transition durations in `index.css` and the
+`duration-*` utilities are tuned to match. Everything is bypassed under
+`prefers-reduced-motion: reduce`.
+
 **Logo:** the supplied artwork from the brand kit, in `public/brand`, placed by
 `Logo.tsx` and never retyped. It clamps to the kit's minimum widths (primary
 180px, wordmark 120px, icon 32px). The icon is the favicon. The kit itself is

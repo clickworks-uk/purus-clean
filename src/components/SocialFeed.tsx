@@ -125,7 +125,7 @@ export default function SocialFeed() {
                 scrollTo(i);
               }}
               aria-label={`Go to post ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
+              className={`h-1.5 rounded-full transition-all duration-700 ${
                 i === index ? 'w-7 bg-accent' : 'w-1.5 bg-white/25 hover:bg-white/50'
               }`}
             />

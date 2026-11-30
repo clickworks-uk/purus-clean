@@ -19,7 +19,7 @@ const LEGAL = [
 
 const heading = 'text-[0.625rem] uppercase tracking-[0.24em] text-muted';
 const link =
-  'text-[0.875rem] font-light text-muted transition-colors duration-300 hover:text-accent';
+  'text-[0.875rem] font-light text-muted transition-colors duration-700 hover:text-accent';
 
 export default function Footer() {
   return (
@@ -91,7 +91,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Clickworks"
-                className="mt-4 block transition-opacity duration-300 hover:opacity-70"
+                className="mt-4 block transition-opacity duration-700 hover:opacity-70"
               >
                 <img
                   src="/brand/clickworks.png"

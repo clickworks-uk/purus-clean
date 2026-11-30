@@ -53,7 +53,7 @@ export default function ServiceTiles({ headless = false }: Props) {
                       {s.line}
                     </p>
                   </div>
-                  <span className="mb-1 grid h-10 w-10 shrink-0 place-items-center border border-white/25 transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-ink">
+                  <span className="mb-1 grid h-10 w-10 shrink-0 place-items-center border border-white/25 transition-colors duration-700 group-hover:border-accent group-hover:bg-accent group-hover:text-ink">
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
                   </span>
                 </div>

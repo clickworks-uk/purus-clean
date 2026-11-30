@@ -1,8 +1,10 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
+import { BASE_DURATION, EASE, SPEED } from '../lib/motion';
 
 interface Props {
   children: ReactNode;
+  /** Stagger offset in seconds, before the global SPEED scaling. */
   delay?: number;
   className?: string;
   /** Distance travelled on entry, in pixels. */
@@ -10,7 +12,7 @@ interface Props {
 }
 
 /** Subtle one-shot scroll reveal. Respects prefers-reduced-motion. */
-export default function Reveal({ children, delay = 0, className, y = 18 }: Props) {
+export default function Reveal({ children, delay = 0, className, y = 22 }: Props) {
   const reduce = useReducedMotion();
 
   if (reduce) return <div className={className}>{children}</div>;
@@ -20,8 +22,12 @@ export default function Reveal({ children, delay = 0, className, y = 18 }: Props
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{
+        duration: BASE_DURATION * SPEED,
+        delay: delay * SPEED,
+        ease: EASE,
+      }}
     >
       {children}
     </motion.div>

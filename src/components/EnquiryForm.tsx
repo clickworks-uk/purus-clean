@@ -226,7 +226,7 @@ export default function EnquiryForm() {
                       type="button"
                       onClick={() => toggleService(s.id)}
                       aria-pressed={on}
-                      className={`inline-flex items-center gap-2 border px-4 py-2.5 text-[0.8125rem] font-light transition-colors duration-300 ${
+                      className={`inline-flex items-center gap-2 border px-4 py-2.5 text-[0.8125rem] font-light transition-colors duration-700 ${
                         on
                           ? 'border-accent bg-accent/15 text-fg-pure'
                           : 'border-white/18 text-muted hover:border-accent/60'

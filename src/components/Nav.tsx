@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import Logo from './Logo';
+import { EASE, SPEED } from '../lib/motion';
 
 const LINKS = [
   { to: '/', label: 'Home' },
@@ -46,7 +47,7 @@ export default function Nav() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[60] border-b transition-all duration-500 ${
+        className={`fixed inset-x-0 top-0 z-[60] border-b transition-all duration-700 ${
           scrolled && !open
             ? 'border-line bg-ink/90 py-2.5 backdrop-blur-xl'
             : 'border-transparent bg-transparent py-4'
@@ -81,7 +82,7 @@ export default function Nav() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.35 * SPEED, ease: EASE }}
             className="fixed inset-0 z-[55] flex items-center justify-center bg-ink/97 backdrop-blur-xl"
           >
             <nav className="w-full max-w-[1400px] px-6 sm:px-10">
@@ -92,16 +93,16 @@ export default function Nav() {
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
-                      duration: 0.5,
-                      delay: 0.08 + i * 0.05,
-                      ease: [0.22, 1, 0.36, 1],
+                      duration: 0.5 * SPEED,
+                      delay: (0.08 + i * 0.055) * SPEED,
+                      ease: EASE,
                     }}
                   >
                     <NavLink
                       to={l.to}
                       onClick={() => setOpen(false)}
                       className={({ isActive }) =>
-                        `block py-2 text-center text-[1.75rem] font-light tracking-tight transition-colors duration-300 hover:text-accent sm:text-[2.5rem] ${
+                        `block py-2 text-center text-[1.75rem] font-light tracking-tight transition-colors duration-700 hover:text-accent sm:text-[2.5rem] ${
                           isActive ? 'text-accent' : 'text-fg'
                         }`
                       }

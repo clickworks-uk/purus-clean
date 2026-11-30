@@ -29,7 +29,7 @@ export default function Statement() {
                 className="tile-img h-44 w-full object-cover sm:h-64 lg:h-80"
                 loading="lazy"
               />
-              <span aria-hidden className="absolute inset-0 bg-ink/30 transition-colors duration-500 group-hover:bg-ink/10" />
+              <span aria-hidden className="absolute inset-0 bg-ink/30 transition-colors duration-700 group-hover:bg-ink/10" />
             </div>
           ))}
         </div>
