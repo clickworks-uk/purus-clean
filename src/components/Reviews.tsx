@@ -15,7 +15,12 @@ function GoogleMark({ className = '' }: { className?: string }) {
   );
 }
 
-export default function Reviews() {
+interface Props {
+  /** Hide the heading block when the page already has a masthead. */
+  headless?: boolean;
+}
+
+export default function Reviews({ headless = false }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
 
@@ -70,10 +75,10 @@ export default function Reviews() {
       <div className="mx-auto w-full max-w-[1400px] px-6 sm:px-10">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow">Reviews</p>
-            <h2 className="mt-5 flex items-center gap-3 text-[1.75rem] sm:text-[2.25rem]">
+            {!headless && <p className="eyebrow">Reviews</p>}
+            <h2 className={`flex items-center gap-3 text-[1.75rem] sm:text-[2.25rem] ${headless ? '' : 'mt-5'}`}>
               <GoogleMark className="h-7 w-7 shrink-0" />
-              What our customers say
+              {headless ? 'Google reviews' : 'What our customers say'}
             </h2>
           </div>
 

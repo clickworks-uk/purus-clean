@@ -1,0 +1,342 @@
+import { useRef, useState } from 'react';
+import { MapPin, Phone, Mail, Upload, ShieldCheck, Check } from 'lucide-react';
+import { SERVICE_NAMES, CONTACT, UPLOAD_TYPES } from '../lib/content';
+import Reveal from './Reveal';
+
+const ACCEPT =
+  '.pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png,.gif,application/pdf,image/*';
+
+export default function EnquiryForm() {
+  const [sent, setSent] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
+  const [dragging, setDragging] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+  /** Honeypot + render time: a cheap, dependency-free bot filter. */
+  const trap = useRef('');
+  const mounted = useRef(Date.now());
+
+  const [form, setForm] = useState({
+    first: '',
+    last: '',
+    phone: '',
+    email: '',
+    services: [] as string[],
+    message: '',
+  });
+
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim());
+  const ok =
+    form.first.trim().length > 1 &&
+    form.last.trim().length > 1 &&
+    form.phone.trim().length > 4 &&
+    emailOk &&
+    form.services.length > 0;
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setTouched(true);
+    if (!ok) return;
+    if (trap.current || Date.now() - mounted.current < 2000) return; // bot
+    // No backend in this build — this handler is the integration point.
+    setSent(true);
+  };
+
+  const toggleService = (id: string) =>
+    setForm((f) => ({
+      ...f,
+      services: f.services.includes(id)
+        ? f.services.filter((s) => s !== id)
+        : [...f.services, id],
+    }));
+
+  const addFiles = (list: FileList | null) => {
+    if (!list) return;
+    setFiles((f) => [...f, ...Array.from(list)].slice(0, 6));
+  };
+
+  const label = 'block text-[0.6875rem] uppercase tracking-[0.16em] text-fg';
+  const input =
+    'mt-2.5 w-full border border-white/15 bg-fg-pure px-4 py-3 text-[0.9375rem] font-light text-ink placeholder:text-black/40 focus:border-accent focus:outline-none';
+
+  return (
+    <div className="mx-auto grid w-full max-w-[1400px] gap-14 px-6 py-20 sm:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:py-28">
+      {/* ---------------- Details ---------------- */}
+      <Reveal>
+        <h2 className="text-[1.875rem] sm:text-[2.375rem]">
+          We&apos;d love to hear from you.
+        </h2>
+        <p className="mt-6 max-w-md text-[0.9375rem] font-light leading-relaxed text-muted">
+          Based in the heart of the West Midlands, we serve Birmingham,
+          Solihull, Sutton Coldfield, Walsall and the wider Midlands region.
+        </p>
+
+        <ul className="mt-12 space-y-9">
+          <li className="flex gap-5">
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} />
+            <div>
+              <p className="text-[0.8125rem] uppercase tracking-[0.14em] text-fg">
+                Address
+              </p>
+              <address className="mt-2 not-italic text-[0.9375rem] font-light leading-relaxed text-accent">
+                {CONTACT.addressLines.map((l) => (
+                  <span key={l} className="block">
+                    {l}
+                  </span>
+                ))}
+              </address>
+            </div>
+          </li>
+          <li className="flex gap-5">
+            <Phone className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} />
+            <div>
+              <p className="text-[0.8125rem] uppercase tracking-[0.14em] text-fg">
+                Call us
+              </p>
+              <p className="mt-2 text-[0.9375rem] font-light text-accent">
+                {CONTACT.phone}
+              </p>
+            </div>
+          </li>
+          <li className="flex gap-5">
+            <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} />
+            <div>
+              <p className="text-[0.8125rem] uppercase tracking-[0.14em] text-fg">
+                Email
+              </p>
+              <p className="mt-2 text-[0.9375rem] font-light text-accent">
+                {CONTACT.email}
+              </p>
+            </div>
+          </li>
+        </ul>
+      </Reveal>
+
+      {/* ---------------- Form ---------------- */}
+      <Reveal delay={0.08}>
+        {sent ? (
+          <div className="border border-accent/40 bg-card px-8 py-20 text-center">
+            <p className="eyebrow">Enquiry sent</p>
+            <h3 className="mt-6 text-2xl font-light">
+              Thank you, {form.first || 'there'}.
+            </h3>
+            <p className="mx-auto mt-5 max-w-md text-[0.9375rem] font-light leading-relaxed text-muted">
+              We have your enquiry and will come back to you as soon as we can.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSent(false);
+                setTouched(false);
+                setFiles([]);
+                setForm({ first: '', last: '', phone: '', email: '', services: [], message: '' });
+              }}
+              className="btn-ghost mt-10"
+            >
+              Send another
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={submit} noValidate className="bg-card p-7 sm:p-10">
+            {/* Honeypot — hidden from people, tempting to bots. */}
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden
+              className="absolute left-[-9999px] h-0 w-0 opacity-0"
+              onChange={(e) => (trap.current = e.target.value)}
+            />
+
+            <div className="grid gap-6 sm:grid-cols-2">
+              <label className="block">
+                <span className={label}>
+                  First name <span className="text-accent">*</span>
+                </span>
+                <input
+                  className={input}
+                  placeholder="First name"
+                  autoComplete="given-name"
+                  value={form.first}
+                  onChange={(e) => setForm({ ...form, first: e.target.value })}
+                  aria-invalid={touched && form.first.trim().length < 2}
+                  required
+                />
+              </label>
+              <label className="block">
+                <span className={label}>
+                  Last name <span className="text-accent">*</span>
+                </span>
+                <input
+                  className={input}
+                  placeholder="Last name"
+                  autoComplete="family-name"
+                  value={form.last}
+                  onChange={(e) => setForm({ ...form, last: e.target.value })}
+                  aria-invalid={touched && form.last.trim().length < 2}
+                  required
+                />
+              </label>
+              <label className="block">
+                <span className={label}>
+                  Phone number <span className="text-accent">*</span>
+                </span>
+                <input
+                  className={input}
+                  type="tel"
+                  placeholder="Phone"
+                  autoComplete="tel"
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  aria-invalid={touched && form.phone.trim().length < 5}
+                  required
+                />
+              </label>
+              <label className="block">
+                <span className={label}>
+                  Email <span className="text-accent">*</span>
+                </span>
+                <input
+                  className={input}
+                  type="email"
+                  placeholder="Email"
+                  autoComplete="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  aria-invalid={touched && !emailOk}
+                  required
+                />
+              </label>
+            </div>
+
+            {/* Services — multi-select, as the reference allows */}
+            <fieldset className="mt-8">
+              <legend className={label}>
+                Service <span className="text-accent">*</span>
+              </legend>
+              <p className="mt-2 text-[0.75rem] font-light text-muted">
+                You can select multiple services.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                {SERVICE_NAMES.map((s) => {
+                  const on = form.services.includes(s.id);
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => toggleService(s.id)}
+                      aria-pressed={on}
+                      className={`inline-flex items-center gap-2 border px-4 py-2.5 text-[0.8125rem] font-light transition-colors duration-300 ${
+                        on
+                          ? 'border-accent bg-accent/15 text-fg-pure'
+                          : 'border-white/18 text-muted hover:border-accent/60'
+                      }`}
+                    >
+                      {on && <Check className="h-3.5 w-3.5 text-accent" strokeWidth={2.5} />}
+                      {s.name}
+                    </button>
+                  );
+                })}
+              </div>
+              {touched && form.services.length === 0 && (
+                <p className="mt-3 text-[0.75rem] font-light text-accent">
+                  Please choose at least one service.
+                </p>
+              )}
+            </fieldset>
+
+            {/* Upload */}
+            <div className="mt-8">
+              <p className={label}>Upload a file</p>
+              <div
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setDragging(true);
+                }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setDragging(false);
+                  addFiles(e.dataTransfer.files);
+                }}
+                className={`mt-3 border border-dashed px-6 py-10 text-center transition-colors ${
+                  dragging ? 'border-accent bg-accent/10' : 'border-white/20'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => fileInput.current?.click()}
+                  className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-fg-pure text-ink transition-transform hover:scale-105"
+                  aria-label="Choose files to upload"
+                >
+                  <Upload className="h-5 w-5" strokeWidth={1.8} />
+                </button>
+                <p className="mt-5 text-[0.8125rem] uppercase tracking-[0.12em] text-fg">
+                  e.g. photos of the property
+                </p>
+                <p className="mt-2 text-[0.75rem] font-light text-muted">{UPLOAD_TYPES}</p>
+                <input
+                  ref={fileInput}
+                  type="file"
+                  multiple
+                  accept={ACCEPT}
+                  className="hidden"
+                  onChange={(e) => addFiles(e.target.files)}
+                />
+                {files.length > 0 && (
+                  <ul className="mt-6 space-y-1.5 text-left">
+                    {files.map((f, i) => (
+                      <li
+                        key={`${f.name}-${i}`}
+                        className="flex items-center justify-between gap-4 border-b border-line pb-1.5 text-[0.8125rem] font-light text-muted"
+                      >
+                        <span className="truncate">{f.name}</span>
+                        <button
+                          type="button"
+                          onClick={() => setFiles((x) => x.filter((_, n) => n !== i))}
+                          className="shrink-0 text-accent hover:underline"
+                        >
+                          Remove
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+
+            <label className="mt-8 block">
+              <span className={label}>Your message</span>
+              <textarea
+                rows={4}
+                className={`${input} resize-none`}
+                placeholder="Tell us about the property and what you need"
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+              />
+            </label>
+
+            {/*
+              Bot protection: honeypot + a minimum render time, so no third
+              party script is needed. Swap in Cloudflare Turnstile here if a
+              visible challenge is wanted — it needs a site key.
+            */}
+            <div className="mt-8">
+              <p className={label}>Bot protection</p>
+              <div className="mt-3 flex items-center gap-3 border border-white/15 px-4 py-3.5">
+                <ShieldCheck className="h-5 w-5 shrink-0 text-accent" strokeWidth={1.6} />
+                <span className="text-[0.8125rem] font-light text-muted">
+                  This form is protected against automated submissions.
+                </span>
+              </div>
+            </div>
+
+            <button type="submit" className="btn mt-9 w-full">
+              Send your enquiry
+            </button>
+          </form>
+        )}
+      </Reveal>
+    </div>
+  );
+}

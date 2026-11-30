@@ -1,14 +1,16 @@
+import { Link } from 'react-router-dom';
 import Logo from './Logo';
 
 const COLUMNS = [
   {
     heading: 'Explore',
     links: [
-      { label: 'Services', href: '#services' },
-      { label: 'Our work', href: '#work' },
-      { label: 'FAQs', href: '#faq' },
-      { label: 'Reviews', href: '#reviews' },
-      { label: 'Contact', href: '#contact' },
+      { label: 'Services', href: '/services' },
+      { label: 'Homes', href: '/homes' },
+      { label: 'Workplaces', href: '/workplaces' },
+      { label: 'Reviews', href: '/reviews' },
+      { label: 'FAQs', href: '/faqs' },
+      { label: 'Contact', href: '/contact' },
     ],
   },
   {
@@ -43,12 +45,12 @@ export default function Footer() {
               <ul className="mt-6 space-y-3.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <a
-                      href={l.href}
+                    <Link
+                      to={l.href}
                       className="text-[0.875rem] font-light text-muted transition-colors duration-300 hover:text-accent"
                     >
                       {l.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -61,9 +63,9 @@ export default function Footer() {
               <li>West Midlands, United Kingdom</li>
               <li>Seven days a week</li>
               <li>
-                <a href="#contact" className="transition-colors hover:text-accent">
+                <Link to="/contact" className="transition-colors hover:text-accent">
                   Send an enquiry
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

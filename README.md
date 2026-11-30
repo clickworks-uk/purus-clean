@@ -89,41 +89,48 @@ in `src/lib/content.ts` (package cards and the starting-price table).
 
 ## Structure
 
+Multi-page, client-side routed with React Router. `vercel.json` rewrites all
+paths to `index.html` — without it, loading `/services` directly 404s.
+
+| Route | Contents |
+| --- | --- |
+| `/` | Hero, statement + filmstrip, service tiles, Homes band, gallery, Workplaces band, Google reviews |
+| `/services` | Masthead, service tiles, Google reviews carousel |
+| `/homes` | Masthead, what's covered, gallery, enquire |
+| `/workplaces` | Masthead, what's covered, imagery, enquire |
+| `/reviews` | Google reviews carousel, then the social feed carousel |
+| `/faqs` | All questions |
+| `/contact` | The enquiry form — where every Enquire button leads |
+
 ```
 src/
-  lib/pricing.ts      quote engine — all rates and the pricing rules
-  lib/content.ts      service tiles, strip, gallery, FAQs, reviews, contact
-  components/
-    Hero.tsx          full-screen bleed hero
-    Showcase.tsx      reusable 80vh full-bleed band
-    Statement.tsx     centred pull-quote
-    Packages.tsx      three tiers + starting-price table
-    Estimator.tsx     step-by-step instant quote
-    ...               one file per remaining section
-  App.tsx             section order + service→estimator pre-fill wiring
+  pages/              one file per route
+  components/         shared sections
+  lib/content.ts      service tiles, strip, gallery, FAQs, reviews, social, contact
+  App.tsx             routes
 ```
 
-Clicking a service in the overview, or **Get this quote** on a package, sets
-the estimator's service and scrolls to it (`App.tsx`, `Estimator.tsx`).
-
-Overlaid copy sits on a radial scrim so it stays legible over bright
-photography — measured at 15.8:1 worst case, well past WCAG AA.
+`ServiceTiles`, `Reviews` and `Faq` take a `headless` prop so they can drop
+their own heading when the page already has a masthead.
 
 ## Before going live
 
-- **Google reviews are placeholders.** `GOOGLE_REVIEWS` in `src/lib/content.ts`
-  contains four sample entries, not real reviews. Replace every one with
-  genuine reviews from the Purus Clean Google Business Profile. Publishing
-  invented reviews breaches the brand guidelines and is unlawful in the UK.
-- **WhatsApp number is a placeholder.** `CONTACT.whatsappNumber` is
-  `440000000000`. Set the real sales number (digits only, international
-  format, no `+`) or the floating button goes nowhere.
-- **Quote submission** — the contact form validates and confirms, but sends
-  nothing. Hook up a backend in `Contact.tsx` (`submit`).
+- **Contact details are placeholders.** `CONTACT.addressLines`, `.phone` and
+  `.email` in `src/lib/content.ts` literally read "Add your address" etc.
+- **Google reviews are placeholders.** `GOOGLE_REVIEWS` holds four sample
+  entries that say so on screen. Replace with genuine reviews from the Google
+  Business Profile — publishing invented reviews breaches the brand
+  guidelines and is unlawful in the UK.
+- **Social feed is placeholder.** `SOCIAL_POSTS` is stock imagery with made-up
+  captions, not a live feed. Wire it to the real accounts or swap the content.
+- **WhatsApp number is a placeholder** (`440000000000`), so the floating
+  button goes nowhere until `CONTACT.whatsappNumber` is set.
+- **Form submission** — the enquiry form validates, accepts file attachments
+  and confirms, but sends nothing. Hook up a backend in `EnquiryForm.tsx`
+  (`submit`); the files are held in component state ready to post.
+- **Bot protection** is a honeypot plus a minimum render time, not a visible
+  challenge. Swap in Cloudflare Turnstile if you want one — it needs a site key.
 - **Footer legal links** point at `#`.
-- **Imagery** is Unsplash placeholders; swap for real job photography.
-- **Claims to confirm** — "insured", "DBS-checked" and "eco-friendly" appear
-  in the FAQ and footer. Confirm they are accurate before launch.
-- **Logo size** — the nav renders the primary lockup at 148px, below the brand
-  kit's 180px minimum, via `allowBelowMinimum`. Deliberate, at the client's
-  request; revert in `Nav.tsx` if the kit is enforced.
+- **Imagery** is Unsplash placeholders.
+- **Logo size** — the nav renders the primary lockup at 148px, below the kit's
+  180px minimum, via `allowBelowMinimum`. Deliberate, at the client's request.

@@ -4,20 +4,27 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { FAQS } from '../lib/content';
 import Reveal from './Reveal';
 
-export default function Faq() {
+interface Props {
+  /** Hide the heading block when the page already has a masthead. */
+  headless?: boolean;
+}
+
+export default function Faq({ headless = false }: Props) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
     <section id="faq" className="scroll-mt-20 bg-ink px-6 py-20 sm:px-10 lg:py-28">
       <div className="mx-auto w-full max-w-5xl">
-        <Reveal>
-          <p className="eyebrow">FAQs</p>
-          <h2 className="mt-5 text-[1.875rem] sm:text-[2.5rem] lg:text-[3rem]">
-            Everything you need to know
-          </h2>
-        </Reveal>
+        {!headless && (
+          <Reveal>
+            <p className="eyebrow">FAQs</p>
+            <h2 className="mt-5 text-[1.875rem] sm:text-[2.5rem] lg:text-[3rem]">
+              Everything you need to know
+            </h2>
+          </Reveal>
+        )}
 
-        <div className="mt-12 border-t border-line">
+        <div className={`border-t border-line ${headless ? '' : 'mt-12'}`}>
           {FAQS.map((f, i) => {
             const isOpen = open === i;
             return (

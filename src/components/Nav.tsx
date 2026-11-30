@@ -1,22 +1,26 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import Logo from './Logo';
 
 const LINKS = [
-  { href: '#top', label: 'Home' },
-  { href: '#services', label: 'Services' },
-  { href: '#homes', label: 'Homes' },
-  { href: '#work', label: 'Our work' },
-  { href: '#workplaces', label: 'Workplaces' },
-  { href: '#faq', label: 'FAQs' },
-  { href: '#reviews', label: 'Reviews' },
-  { href: '#contact', label: 'Contact' },
+  { to: '/', label: 'Home' },
+  { to: '/services', label: 'Services' },
+  { to: '/homes', label: 'Homes' },
+  { to: '/workplaces', label: 'Workplaces' },
+  { to: '/reviews', label: 'Reviews' },
+  { to: '/faqs', label: 'FAQs' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  /* Never leave the overlay open across a navigation. */
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -49,14 +53,14 @@ export default function Nav() {
         }`}
       >
         <nav className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-6 px-6 sm:px-10">
-          <a href="#top" aria-label="Purus Clean — home" className="block py-1">
+          <Link to="/" aria-label="Purus Clean — home" className="block py-1">
             <Logo variant="primary" tone="white" width={148} allowBelowMinimum />
-          </a>
+          </Link>
 
           <div className="flex items-center gap-4">
-            <a href="#contact" className="btn-ghost !px-5 !py-2.5 !text-[0.6875rem]">
+            <Link to="/contact" className="btn-ghost !px-5 !py-2.5 !text-[0.6875rem]">
               Enquire
-            </a>
+            </Link>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -84,7 +88,7 @@ export default function Nav() {
               <ul className="flex flex-col items-center gap-1 sm:gap-2">
                 {LINKS.map((l, i) => (
                   <motion.li
-                    key={l.href}
+                    key={l.to}
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
@@ -93,13 +97,18 @@ export default function Nav() {
                       ease: [0.22, 1, 0.36, 1],
                     }}
                   >
-                    <a
-                      href={l.href}
+                    <NavLink
+                      to={l.to}
                       onClick={() => setOpen(false)}
-                      className="block py-2 text-center text-[1.75rem] font-light tracking-tight text-fg transition-colors duration-300 hover:text-accent sm:text-[2.5rem]"
+                      className={({ isActive }) =>
+                        `block py-2 text-center text-[1.75rem] font-light tracking-tight transition-colors duration-300 hover:text-accent sm:text-[2.5rem] ${
+                          isActive ? 'text-accent' : 'text-fg'
+                        }`
+                      }
+                      end={l.to === '/'}
                     >
                       {l.label}
-                    </a>
+                    </NavLink>
                   </motion.li>
                 ))}
               </ul>

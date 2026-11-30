@@ -114,10 +114,6 @@ export const FAQS: { q: string; a: string }[] = [
     q: 'What areas do you cover?',
     a: 'Birmingham, Solihull, Wolverhampton and the wider West Midlands. Send your postcode with an enquiry and we will confirm straight away.',
   },
-  {
-    q: 'Are you insured and DBS-checked?',
-    a: 'Yes to both, and we are happy to share the paperwork before your first visit.',
-  },
 ];
 
 /* ---------------------------------------------------------------- *
@@ -167,6 +163,19 @@ export const GOOGLE_REVIEWS: Review[] = [
  * Contact
  * ---------------------------------------------------------------- */
 
+export const SOCIAL_POSTS: {
+  src: string;
+  caption: string;
+  platform: 'instagram' | 'facebook' | 'tiktok';
+}[] = [
+  { src: img('photo-1584622650111-993a426fbf0a', 800), caption: 'Bathroom reset in Solihull.', platform: 'instagram' },
+  { src: img('photo-1556911220-bff31c812dba', 800), caption: 'Kitchen deep clean, Birmingham.', platform: 'instagram' },
+  { src: img('photo-1522771739844-6a9f6d5f14af', 800), caption: 'Changeover done before check-in.', platform: 'facebook' },
+  { src: img('photo-1497366754035-f200968a6e72', 800), caption: 'Office contract, out of hours.', platform: 'instagram' },
+  { src: img('photo-1586023492125-27b2c045efd7', 800), caption: 'Little details matter.', platform: 'tiktok' },
+  { src: img('photo-1598928506311-c55ded91a20c', 800), caption: 'Living room, end of tenancy.', platform: 'facebook' },
+];
+
 export const CONTACT = {
   areaLong: 'Homes, businesses and rental properties across the West Midlands',
   areaShort: 'West Midlands',
@@ -175,4 +184,11 @@ export const CONTACT = {
    *  international format, no plus sign). */
   whatsappNumber: '440000000000',
   whatsappMessage: 'Hi Purus Clean, I would like a quote for a clean.',
+  /* PLACEHOLDERS — replace with the real Purus Clean details before launch. */
+  addressLines: ['Add your address', 'West Midlands', 'Postcode'],
+  phone: 'Add your phone number',
+  email: 'Add your email address',
 };
+
+/** File types the enquiry form accepts. */
+export const UPLOAD_TYPES = 'PDF, DOC/DOCX, XLS/CSV, JPG/JPEG, PNG, GIF';

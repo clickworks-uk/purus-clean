@@ -3,17 +3,24 @@ import { SERVICE_TILES } from '../lib/content';
 import { Section, SectionHeader } from './Section';
 import Reveal from './Reveal';
 
+interface Props {
+  /** Hide the section header when the page already has a masthead. */
+  headless?: boolean;
+}
+
 /** Image-led bento grid — the services read as pictures, not paragraphs. */
-export default function ServiceTiles() {
+export default function ServiceTiles({ headless = false }: Props) {
   return (
     <Section id="services" width="wide">
-      <SectionHeader
-        eyebrow="What we do"
-        title="Five services, one standard"
-        lede="Tell us which one you need and we will come back with a price."
-      />
+      {!headless && (
+        <SectionHeader
+          eyebrow="What we do"
+          title="Five services, one standard"
+          lede="Tell us which one you need and we will come back with a price."
+        />
+      )}
 
-      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+      <div className={`grid gap-4 ${headless ? '' : 'mt-14'} sm:grid-cols-2 lg:grid-cols-6`}>
         {SERVICE_TILES.map((s, i) => (
           <Reveal
             key={s.id}
@@ -21,7 +28,7 @@ export default function ServiceTiles() {
             className={s.wide ? 'lg:col-span-3' : 'lg:col-span-2'}
           >
             <a
-              href="#contact"
+              href="/contact"
               aria-label={`${s.title} — enquire`}
               className="group relative block h-full w-full overflow-hidden text-left"
             >

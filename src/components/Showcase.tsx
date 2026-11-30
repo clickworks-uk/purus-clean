@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
 
 interface Props {
@@ -50,9 +51,9 @@ export default function Showcase({
           <p className="mt-5 text-[0.9375rem] font-light leading-relaxed text-fg/80">
             {body}
           </p>
-          <a href={ctaHref} className="btn-ghost mt-8">
+          <Link to={ctaHref} className="btn-ghost mt-8">
             {ctaLabel}
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>

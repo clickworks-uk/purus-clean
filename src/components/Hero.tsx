@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 const HERO =
   'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=80';
@@ -54,9 +55,9 @@ export default function Hero() {
         </motion.p>
 
         <motion.div {...rise(0.3)} className="mt-11 flex justify-center">
-          <a href="#contact" className="btn">
+          <Link to="/contact" className="btn">
             Enquire
-          </a>
+          </Link>
         </motion.div>
       </div>
     </section>
