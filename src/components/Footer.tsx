@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
+import Newsletter from './Newsletter';
 
 const COLUMNS = [
   {
@@ -25,7 +26,7 @@ const COLUMNS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-ink px-6 py-16 sm:px-10">
+    <footer className="border-t border-line bg-ink px-6 pb-32 pt-16 sm:px-10 sm:pb-28">
       <div className="mx-auto w-full max-w-[1400px]">
         <div className="grid gap-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div>
@@ -71,7 +72,37 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 sm:flex-row">
+        {/* Powered-by + newsletter, sitting under the contact column */}
+        <div className="mt-16 grid gap-10 border-t border-line pt-10 sm:grid-cols-2 sm:items-start">
+          <div>
+            {/* Same micro-label treatment as the section eyebrows, in white. */}
+            <p className="text-[0.6875rem] uppercase tracking-[0.2em] text-fg">
+              Powered by
+            </p>
+            <a
+              href="https://clickworks.co.uk"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Clickworks"
+              className="mt-4 inline-block transition-opacity duration-300 hover:opacity-70"
+            >
+              <img
+                src="/brand/clickworks.png"
+                alt="Clickworks"
+                width={150}
+                height={26}
+                className="h-auto w-[150px]"
+                loading="lazy"
+              />
+            </a>
+          </div>
+
+          <div className="sm:justify-self-end sm:text-left">
+            <Newsletter />
+          </div>
+        </div>
+
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 sm:flex-row">
           <p className="text-[0.8125rem] font-light text-muted">
             © {new Date().getFullYear()} Purus Clean. All rights reserved.
           </p>

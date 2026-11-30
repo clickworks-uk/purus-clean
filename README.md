@@ -131,6 +131,10 @@ their own heading when the page already has a masthead.
 - **Bot protection** is a honeypot plus a minimum render time, not a visible
   challenge. Swap in Cloudflare Turnstile if you want one — it needs a site key.
 - **Footer legal links** point at `#`.
+- **Newsletter signup** validates the address and confirms, but stores nothing.
+  Hook it up in `Newsletter.tsx` (`submit`).
+- **Clickworks link** in the footer points at `https://clickworks.co.uk` —
+  change it if that is not the right destination.
 - **Imagery** is Unsplash placeholders.
 - **Logo size** — the nav renders the primary lockup at 148px, below the kit's
   180px minimum, via `allowBelowMinimum`. Deliberate, at the client's request.
