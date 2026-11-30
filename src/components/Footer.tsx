@@ -2,35 +2,32 @@ import { Link } from 'react-router-dom';
 import Logo from './Logo';
 import Newsletter from './Newsletter';
 
-const COLUMNS = [
-  {
-    heading: 'Explore',
-    links: [
-      { label: 'Services', href: '/services' },
-      { label: 'Homes', href: '/homes' },
-      { label: 'Workplaces', href: '/workplaces' },
-      { label: 'Reviews', href: '/reviews' },
-      { label: 'FAQs', href: '/faqs' },
-      { label: 'Contact', href: '/contact' },
-    ],
-  },
-  {
-    heading: 'Legal',
-    links: [
-      { label: 'Privacy policy', href: '#' },
-      { label: 'Terms of service', href: '#' },
-      { label: 'Insurance and cover', href: '#' },
-    ],
-  },
+const EXPLORE = [
+  { label: 'Services', href: '/services' },
+  { label: 'Homes', href: '/homes' },
+  { label: 'Workplaces', href: '/workplaces' },
+  { label: 'Reviews', href: '/reviews' },
+  { label: 'FAQs', href: '/faqs' },
+  { label: 'Contact', href: '/contact' },
 ];
+
+const LEGAL = [
+  { label: 'Privacy policy', href: '#' },
+  { label: 'Terms of service', href: '#' },
+  { label: 'Insurance and cover', href: '#' },
+];
+
+const heading = 'text-[0.625rem] uppercase tracking-[0.24em] text-muted';
+const link =
+  'text-[0.875rem] font-light text-muted transition-colors duration-300 hover:text-accent';
 
 export default function Footer() {
   return (
     <footer className="border-t border-line bg-ink px-6 pb-32 pt-16 sm:px-10 sm:pb-28">
       <div className="mx-auto w-full max-w-[1400px]">
         <div className="grid gap-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          {/* Brand */}
           <div>
-            {/* Clear space around the logo: the height of the capital P. */}
             <Logo variant="primary" tone="white" width={220} />
             <p className="mt-9 max-w-xs text-[0.875rem] font-light leading-relaxed text-muted">
               Cleaning homes, businesses and rental properties across the West
@@ -38,28 +35,41 @@ export default function Footer() {
             </p>
           </div>
 
-          {COLUMNS.map((col) => (
-            <div key={col.heading}>
-              <p className="text-[0.625rem] uppercase tracking-[0.24em] text-muted">
-                {col.heading}
-              </p>
-              <ul className="mt-6 space-y-3.5">
-                {col.links.map((l) => (
-                  <li key={l.label}>
-                    <Link
-                      to={l.href}
-                      className="text-[0.875rem] font-light text-muted transition-colors duration-300 hover:text-accent"
-                    >
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-
+          {/* Explore */}
           <div>
-            <p className="text-[0.625rem] uppercase tracking-[0.24em] text-muted">Contact</p>
+            <p className={heading}>Explore</p>
+            <ul className="mt-6 space-y-3.5">
+              {EXPLORE.map((l) => (
+                <li key={l.label}>
+                  <Link to={l.href} className={link}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Legal, with the newsletter signup beneath it */}
+          <div>
+            <p className={heading}>Legal</p>
+            <ul className="mt-6 space-y-3.5">
+              {LEGAL.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} className={link}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-12">
+              <Newsletter />
+            </div>
+          </div>
+
+          {/* Contact, with the powered-by mark beneath it */}
+          <div>
+            <p className={heading}>Contact</p>
             <ul className="mt-6 space-y-3.5 text-[0.875rem] font-light text-muted">
               <li>West Midlands, United Kingdom</li>
               <li>Seven days a week</li>
@@ -69,44 +79,37 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
+
+            <div className="mt-12">
+              {/* Same micro-label treatment as the section eyebrows, in white. */}
+              <p className="text-[0.6875rem] uppercase tracking-[0.2em] text-fg">
+                Powered by
+              </p>
+              <a
+                href="https://getclickworks.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Clickworks"
+                className="mt-4 inline-block transition-opacity duration-300 hover:opacity-70"
+              >
+                <img
+                  src="/brand/clickworks.png"
+                  alt="Clickworks"
+                  width={140}
+                  height={24}
+                  className="h-auto w-[140px]"
+                  loading="lazy"
+                />
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Powered-by + newsletter, sitting under the contact column */}
-        <div className="mt-16 grid gap-10 border-t border-line pt-10 sm:grid-cols-2 sm:items-start">
-          <div>
-            {/* Same micro-label treatment as the section eyebrows, in white. */}
-            <p className="text-[0.6875rem] uppercase tracking-[0.2em] text-fg">
-              Powered by
-            </p>
-            <a
-              href="https://clickworks.co.uk"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Clickworks"
-              className="mt-4 inline-block transition-opacity duration-300 hover:opacity-70"
-            >
-              <img
-                src="/brand/clickworks.png"
-                alt="Clickworks"
-                width={150}
-                height={26}
-                className="h-auto w-[150px]"
-                loading="lazy"
-              />
-            </a>
-          </div>
-
-          <div className="sm:justify-self-end sm:text-left">
-            <Newsletter />
-          </div>
-        </div>
-
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 sm:flex-row">
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 sm:flex-row">
           <p className="text-[0.8125rem] font-light text-muted">
             © {new Date().getFullYear()} Purus Clean. All rights reserved.
           </p>
-          <p className="text-[0.625rem] uppercase tracking-[0.24em] text-muted">
+          <p className="text-[0.625rem] uppercase tracking-[0.24em] text-accent">
             Cleaning solutions
           </p>
         </div>
