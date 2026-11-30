@@ -35,7 +35,7 @@ export default function Gallery() {
                 />
                 <div
                   aria-hidden
-                  className="absolute inset-0 bg-ink/20 transition-colors duration-500 group-hover:bg-ink/5"
+                  className="absolute inset-0 bg-ink/10 transition-colors duration-500 group-hover:bg-transparent"
                 />
               </div>
             </Reveal>

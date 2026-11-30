@@ -27,13 +27,13 @@ export default function Showcase({
   return (
     <section id={id} className="relative w-full overflow-hidden">
       <img src={image} alt={alt} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-      <div aria-hidden className="absolute inset-0 bg-ink/50" />
+      <div aria-hidden className="absolute inset-0 bg-ink/25" />
       <div
         aria-hidden
         className={`absolute inset-0 ${
           side === 'right'
-            ? 'bg-gradient-to-l from-ink via-ink/70 to-transparent'
-            : 'bg-gradient-to-r from-ink via-ink/70 to-transparent'
+            ? 'bg-gradient-to-l from-ink via-ink/72 to-transparent'
+            : 'bg-gradient-to-r from-ink via-ink/72 to-transparent'
         }`}
       />
 

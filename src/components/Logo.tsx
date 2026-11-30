@@ -28,6 +28,12 @@ interface Props {
   tone?: Tone;
   /** Rendered width in px. Clamped to the kit's minimum for the variant. */
   width?: number;
+  /**
+   * Render below the kit's minimum width. Only set this deliberately: the
+   * minimums exist so the "cleaning solutions" subline stays legible. Used
+   * in the nav, where a smaller mark was asked for.
+   */
+  allowBelowMinimum?: boolean;
   className?: string;
 }
 
@@ -35,9 +41,11 @@ export default function Logo({
   variant = 'wordmark',
   tone = 'white',
   width,
+  allowBelowMinimum = false,
   className = '',
 }: Props) {
-  const w = Math.max(width ?? MIN_WIDTH[variant], MIN_WIDTH[variant]);
+  const requested = width ?? MIN_WIDTH[variant];
+  const w = allowBelowMinimum ? requested : Math.max(requested, MIN_WIDTH[variant]);
   return (
     <img
       src={`/brand/purus-clean-${variant}-${tone}.svg`}

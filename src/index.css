@@ -71,21 +71,29 @@
     color: var(--color-accent);
   }
 
+  /* Frosted buttons: translucent, blurred backdrop over the photography. */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
-    border: 1px solid rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
     padding: 1rem 2.5rem;
     font-size: 0.875rem;
     font-weight: 400;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: #fff;
-    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+    transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
   }
-  .btn:hover { background-color: #fff; color: #09090b; }
+  .btn:hover {
+    background-color: rgba(255, 255, 255, 0.92);
+    border-color: rgba(255, 255, 255, 0.92);
+    color: #09090b;
+  }
 
   .btn-ghost {
     display: inline-flex;
@@ -93,6 +101,9 @@
     justify-content: center;
     gap: 0.625rem;
     border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+    backdrop-filter: blur(12px) saturate(130%);
     padding: 0.75rem 2rem;
     font-size: 0.75rem;
     font-weight: 400;
@@ -103,7 +114,7 @@
   }
   .btn-ghost:hover {
     border-color: rgba(255, 255, 255, 0.6);
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: rgba(255, 255, 255, 0.14);
   }
 
   .btn-accent {

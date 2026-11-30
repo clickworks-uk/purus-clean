@@ -5,9 +5,9 @@ const COLUMNS = [
     heading: 'Explore',
     links: [
       { label: 'Services', href: '#services' },
-      { label: 'Prices', href: '#prices' },
-      { label: 'Get a quote', href: '#quote' },
-      { label: 'About', href: '#about' },
+      { label: 'Our work', href: '#work' },
+      { label: 'FAQs', href: '#faq' },
+      { label: 'Reviews', href: '#reviews' },
       { label: 'Contact', href: '#contact' },
     ],
   },

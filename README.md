@@ -92,7 +92,7 @@ in `src/lib/content.ts` (package cards and the starting-price table).
 ```
 src/
   lib/pricing.ts      quote engine — all rates and the pricing rules
-  lib/content.ts      service tiles, gallery, packages, price table, FAQs
+  lib/content.ts      service tiles, strip, gallery, FAQs, reviews, contact
   components/
     Hero.tsx          full-screen bleed hero
     Showcase.tsx      reusable 80vh full-bleed band
@@ -111,18 +111,19 @@ photography — measured at 15.8:1 worst case, well past WCAG AA.
 
 ## Before going live
 
-- **Contact details** — the Call / WhatsApp / Email entries are labels with no
-  numbers or addresses behind them (`Contact.tsx`).
-- **Quote submission** — both forms validate and confirm, but send nothing.
-  Hook up a backend in `Estimator.tsx` (`submit`) and `Contact.tsx` (`submit`).
+- **Google reviews are placeholders.** `GOOGLE_REVIEWS` in `src/lib/content.ts`
+  contains four sample entries, not real reviews. Replace every one with
+  genuine reviews from the Purus Clean Google Business Profile. Publishing
+  invented reviews breaches the brand guidelines and is unlawful in the UK.
+- **WhatsApp number is a placeholder.** `CONTACT.whatsappNumber` is
+  `440000000000`. Set the real sales number (digits only, international
+  format, no `+`) or the floating button goes nowhere.
+- **Quote submission** — the contact form validates and confirms, but sends
+  nothing. Hook up a backend in `Contact.tsx` (`submit`).
 - **Footer legal links** point at `#`.
-- **Imagery** is Unsplash placeholders rendered in greyscale. The kit asks for
-  black-and-white photography of real finished spaces and real staff, with
-  permission — swap these for real job photography.
-- **Reviews** — there is deliberately no testimonials section. The kit says to
-  state only accreditations, insurance, guarantees and reviews that are real
-  and current, so the invented testimonials and the 4.9/5 / 200+ cleans
-  figures were removed. Add a reviews section once there are real ones.
+- **Imagery** is Unsplash placeholders; swap for real job photography.
 - **Claims to confirm** — "insured", "DBS-checked" and "eco-friendly" appear
-  throughout and came from the brief and the price sheet. Confirm they are
-  accurate and current before launch.
+  in the FAQ and footer. Confirm they are accurate before launch.
+- **Logo size** — the nav renders the primary lockup at 148px, below the brand
+  kit's 180px minimum, via `allowBelowMinimum`. Deliberate, at the client's
+  request; revert in `Nav.tsx` if the kit is enforced.
