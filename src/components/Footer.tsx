@@ -80,9 +80,10 @@ export default function Footer() {
               </li>
             </ul>
 
-            <div className="mt-12">
+            {/* Label centred over the mark, so the pair reads as one lockup. */}
+            <div className="mt-12 inline-block">
               {/* Same micro-label treatment as the section eyebrows, in white. */}
-              <p className="text-[0.6875rem] uppercase tracking-[0.2em] text-fg">
+              <p className="text-center text-[0.6875rem] uppercase tracking-[0.2em] text-fg">
                 Powered by
               </p>
               <a
@@ -90,14 +91,14 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Clickworks"
-                className="mt-4 inline-block transition-opacity duration-300 hover:opacity-70"
+                className="mt-4 block transition-opacity duration-300 hover:opacity-70"
               >
                 <img
                   src="/brand/clickworks.png"
                   alt="Clickworks"
-                  width={140}
-                  height={24}
-                  className="h-auto w-[140px]"
+                  width={210}
+                  height={36}
+                  className="h-auto w-[210px]"
                   loading="lazy"
                 />
               </a>
