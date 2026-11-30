@@ -106,12 +106,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 sm:flex-row">
+        <div className="mt-16 border-t border-line pt-8">
           <p className="text-[0.8125rem] font-light text-muted">
             © {new Date().getFullYear()} Purus Clean. All rights reserved.
-          </p>
-          <p className="text-[0.625rem] uppercase tracking-[0.24em] text-accent">
-            Cleaning solutions
           </p>
         </div>
       </div>
