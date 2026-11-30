@@ -8,7 +8,7 @@ import {
   looksAutomated,
   rateLimited,
   sendMail,
-} from './_lib';
+} from './_lib.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return json(res, { error: 'method_not_allowed' }, 405);

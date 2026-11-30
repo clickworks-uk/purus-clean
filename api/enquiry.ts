@@ -8,7 +8,7 @@ import {
   looksAutomated,
   rateLimited,
   sendMail,
-} from './_lib';
+} from './_lib.js';
 
 const SERVICES: Record<string, string> = {
   regular: 'Regular domestic cleaning',
