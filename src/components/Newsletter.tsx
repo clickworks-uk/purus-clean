@@ -2,22 +2,40 @@ import { useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 
 /** Footer newsletter signup. No backend yet — `submit` is the hook point. */
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
 export default function Newsletter() {
   const [email, setEmail] = useState('');
-  const [done, setDone] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
   const [touched, setTouched] = useState(false);
   const trap = useRef('');
+  const mounted = useRef(Date.now());
 
   const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setTouched(true);
-    if (!ok || trap.current) return;
-    setDone(true);
+    if (!ok || status === 'sending') return;
+
+    setStatus('sending');
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          email: email.trim(),
+          company: trap.current,
+          elapsedMs: Date.now() - mounted.current,
+        }),
+      });
+      setStatus(res.ok ? 'sent' : 'error');
+    } catch {
+      setStatus('error');
+    }
   };
 
-  if (done) {
+  if (status === 'sent') {
     return (
       <p className="flex items-center gap-2.5 text-[0.875rem] font-light text-muted">
         <Check className="h-4 w-4 shrink-0 text-accent" strokeWidth={2.2} />
@@ -57,8 +75,9 @@ export default function Newsletter() {
         />
         <button
           type="submit"
+          disabled={status === 'sending'}
           aria-label="Sign up to the newsletter"
-          className="shrink-0 p-2 text-fg transition-colors hover:text-accent"
+          className="shrink-0 p-2 text-fg transition-colors hover:text-accent disabled:opacity-50"
         >
           <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
         </button>
@@ -67,6 +86,12 @@ export default function Newsletter() {
       {touched && !ok && (
         <p className="mt-2 text-[0.75rem] font-light text-accent">
           Please enter a valid email address.
+        </p>
+      )}
+
+      {status === 'error' && (
+        <p role="alert" className="mt-2 text-[0.75rem] font-light leading-relaxed text-accent">
+          We could not sign you up just now. Please try again later.
         </p>
       )}
     </form>

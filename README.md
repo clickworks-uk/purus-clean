@@ -120,6 +120,47 @@ src/
 `ServiceTiles`, `Reviews` and `Faq` take a `headless` prop so they can drop
 their own heading when the page already has a masthead.
 
+## Security & compliance
+
+**Headers** are set in `vercel.json`: CSP, `X-Content-Type-Options`,
+`Referrer-Policy`, `Permissions-Policy` and `X-Frame-Options`. HSTS comes from
+Vercel. The CSP allows `'unsafe-inline'` for **styles only** — Framer Motion
+writes inline style attributes — scripts are locked to `'self'`.
+
+**Fonts are self-hosted** in `public/fonts` (one Manrope variable file per
+subset, ~40 KB total). Loading them from Google's CDN sent every visitor's IP
+to Google, which is an avoidable third-party transfer under UK GDPR.
+
+**Third parties contacted at runtime:** `images.unsplash.com` only. No
+cookies, no `localStorage`, no analytics — so no cookie banner is required
+today. **Adding analytics changes that** and needs a PECR-compliant banner
+where reject is as easy as accept.
+
+### Form endpoints
+
+`api/enquiry.ts` and `api/newsletter.ts` are Vercel Functions. They validate
+server-side, rate-limit by IP, drop honeypot and too-fast submissions, cap
+attachments (6 files, 3 MB total, extension allowlist) and escape all
+user input before it reaches the email HTML.
+
+They send through **Resend** and need three environment variables in Vercel:
+
+| Variable | Example |
+| --- | --- |
+| `RESEND_API_KEY` | `re_...` |
+| `ENQUIRY_TO_EMAIL` | where enquiries land |
+| `ENQUIRY_FROM_EMAIL` | a verified sender on your domain |
+
+Set them as **server-side** variables. Anything prefixed `VITE_` is inlined
+into the public bundle.
+
+Until they are set the endpoints return `503 not_configured` and the form
+tells the visitor it is not connected and to use WhatsApp — it never shows a
+false success.
+
+The IP rate limit is in-memory, so it is per-instance rather than global.
+Move it to Vercel KV or Upstash if abuse becomes real.
+
 ## Before going live
 
 - **Contact details are placeholders.** `CONTACT.addressLines`, `.phone` and
@@ -132,14 +173,17 @@ their own heading when the page already has a masthead.
   captions, not a live feed. Wire it to the real accounts or swap the content.
 - **WhatsApp number is a placeholder** (`440000000000`), so the floating
   button goes nowhere until `CONTACT.whatsappNumber` is set.
-- **Form submission** — the enquiry form validates, accepts file attachments
-  and confirms, but sends nothing. Hook up a backend in `EnquiryForm.tsx`
-  (`submit`); the files are held in component state ready to post.
-- **Bot protection** is a honeypot plus a minimum render time, not a visible
-  challenge. Swap in Cloudflare Turnstile if you want one — it needs a site key.
+- **Set the Resend variables** (see Security & compliance) or the forms stay
+  in their "not connected" state.
+- **Privacy policy, terms and cookie policy** do not exist yet; the form links
+  to `/privacy`, which is not a route. Write them before launch and register
+  with the ICO.
+- **Bot protection** is a honeypot, a minimum render time and an IP rate
+  limit, all enforced server-side. Add Cloudflare Turnstile if a visible
+  challenge is wanted — it needs a site key.
 - **Footer legal links** point at `#`.
-- **Newsletter signup** validates the address and confirms, but stores nothing.
-  Hook it up in `Newsletter.tsx` (`submit`).
+- **Newsletter signup** emails the opt-in. If a mailing list is added, store
+  the address with a timestamp and source — PECR consent must be demonstrable.
 - **Clickworks link** in the footer points at `https://clickworks.co.uk` —
   change it if that is not the right destination.
 - **Imagery** is Unsplash placeholders.

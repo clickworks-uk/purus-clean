@@ -6,8 +6,22 @@ import Reveal from './Reveal';
 const ACCEPT =
   '.pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png,.gif,application/pdf,image/*';
 
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+/** Read a File as the bare base64 payload Resend expects. */
+const toBase64 = (file: File) =>
+  new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '');
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+
+const MAX_TOTAL_BYTES = 3 * 1024 * 1024;
+
 export default function EnquiryForm() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
+  const [problem, setProblem] = useState('');
   const [touched, setTouched] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
   const [dragging, setDragging] = useState(false);
@@ -33,13 +47,58 @@ export default function EnquiryForm() {
     emailOk &&
     form.services.length > 0;
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setTouched(true);
-    if (!ok) return;
-    if (trap.current || Date.now() - mounted.current < 2000) return; // bot
-    // No backend in this build — this handler is the integration point.
-    setSent(true);
+    setProblem('');
+    if (!ok || status === 'sending') return;
+
+    const total = files.reduce((n, f) => n + f.size, 0);
+    if (total > MAX_TOTAL_BYTES) {
+      setStatus('error');
+      setProblem('Those attachments are over 3 MB in total. Please remove one and try again.');
+      return;
+    }
+
+    setStatus('sending');
+    try {
+      const encoded = await Promise.all(
+        files.map(async (f) => ({ name: f.name, content: await toBase64(f) })),
+      );
+
+      const res = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          ...form,
+          files: encoded,
+          company: trap.current, // honeypot
+          elapsedMs: Date.now() - mounted.current,
+        }),
+      });
+
+      if (res.ok) {
+        setStatus('sent');
+        return;
+      }
+
+      const data = await res.json().catch(() => ({}) as { error?: string });
+      setStatus('error');
+      setProblem(
+        data.error === 'not_configured'
+          ? 'Our enquiry form is not connected yet. Please message us on WhatsApp and we will come straight back to you.'
+          : data.error === 'rate_limited'
+            ? 'That is a few attempts in a short time. Please try again in a little while.'
+            : data.error === 'files_too_large' || data.error === 'too_many_files'
+              ? 'Those attachments are too large. Please remove one and try again.'
+              : data.error === 'file_type'
+                ? 'One of those file types is not accepted. Please check the list above.'
+                : 'Something went wrong sending that. Please try again, or message us on WhatsApp.',
+      );
+    } catch {
+      setStatus('error');
+      setProblem('We could not reach the server. Please check your connection, or message us on WhatsApp.');
+    }
   };
 
   const toggleService = (id: string) =>
@@ -114,7 +173,7 @@ export default function EnquiryForm() {
 
       {/* ---------------- Form ---------------- */}
       <Reveal delay={0.08}>
-        {sent ? (
+        {status === 'sent' ? (
           <div className="border border-accent/40 bg-card px-8 py-20 text-center">
             <p className="eyebrow">Enquiry sent</p>
             <h3 className="mt-6 text-2xl font-light">
@@ -126,8 +185,9 @@ export default function EnquiryForm() {
             <button
               type="button"
               onClick={() => {
-                setSent(false);
+                setStatus('idle');
                 setTouched(false);
+                setProblem('');
                 setFiles([]);
                 setForm({ first: '', last: '', phone: '', email: '', services: [], message: '' });
               }}
@@ -331,9 +391,30 @@ export default function EnquiryForm() {
               </div>
             </div>
 
-            <button type="submit" className="btn mt-9 w-full">
-              Send your enquiry
+            <button
+              type="submit"
+              disabled={status === 'sending'}
+              className="btn mt-9 w-full disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {status === 'sending' ? 'Sending…' : 'Send your enquiry'}
             </button>
+
+            {problem && (
+              <p
+                role="alert"
+                className="mt-4 text-[0.8125rem] font-light leading-relaxed text-accent"
+              >
+                {problem}
+              </p>
+            )}
+
+            <p className="mt-5 text-[0.75rem] font-light leading-relaxed text-muted">
+              We use your details only to answer this enquiry. See our{' '}
+              <a href="/privacy" className="underline underline-offset-2 hover:text-accent">
+                privacy policy
+              </a>
+              .
+            </p>
           </form>
         )}
       </Reveal>

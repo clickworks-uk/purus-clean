@@ -49,8 +49,10 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Legal, with the newsletter signup beneath it */}
-          <div>
+          {/* Legal, with the newsletter signup beneath it.
+              On mobile this drops below Contact, so the newsletter is not
+              the first thing above the copyright. */}
+          <div className="order-4 lg:order-none">
             <p className={heading}>Legal</p>
             <ul className="mt-6 space-y-3.5">
               {LEGAL.map((l) => (
@@ -68,7 +70,7 @@ export default function Footer() {
           </div>
 
           {/* Contact, with the powered-by mark beneath it */}
-          <div>
+          <div className="order-3 lg:order-none">
             <p className={heading}>Contact</p>
             <ul className="mt-6 space-y-3.5 text-[0.875rem] font-light text-muted">
               <li>West Midlands, United Kingdom</li>
