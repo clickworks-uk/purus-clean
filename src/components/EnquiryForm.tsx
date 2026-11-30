@@ -17,7 +17,7 @@ const toBase64 = (file: File) =>
     reader.readAsDataURL(file);
   });
 
-const MAX_TOTAL_BYTES = 3 * 1024 * 1024;
+const MAX_TOTAL_BYTES = 2.5 * 1024 * 1024;
 
 export default function EnquiryForm() {
   const [status, setStatus] = useState<Status>('idle');
@@ -56,7 +56,7 @@ export default function EnquiryForm() {
     const total = files.reduce((n, f) => n + f.size, 0);
     if (total > MAX_TOTAL_BYTES) {
       setStatus('error');
-      setProblem('Those attachments are over 3 MB in total. Please remove one and try again.');
+      setProblem('Those attachments are over 2.5 MB in total. Please remove one and try again.');
       return;
     }
 

@@ -140,7 +140,7 @@ where reject is as easy as accept.
 
 `api/enquiry.ts` and `api/newsletter.ts` are Vercel Functions. They validate
 server-side, rate-limit by IP, drop honeypot and too-fast submissions, cap
-attachments (6 files, 3 MB total, extension allowlist) and escape all
+attachments (6 files, 2.5 MB total, extension allowlist) and escape all
 user input before it reaches the email HTML.
 
 They send through **Resend** and need three environment variables in Vercel:

@@ -1,3 +1,4 @@
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 import {
   clean,
   clientIp,
@@ -18,28 +19,32 @@ const SERVICES: Record<string, string> = {
 };
 
 /** Vercel caps the request body at 4.5 MB; stay well inside it. */
-const MAX_TOTAL_ATTACHMENT_BYTES = 3 * 1024 * 1024;
+const MAX_TOTAL_ATTACHMENT_BYTES = 2.5 * 1024 * 1024; // ~3.4 MB base64, inside Vercel's 4.5 MB body limit
 const MAX_FILES = 6;
 const ALLOWED_EXT =
   /\.(pdf|docx?|xlsx?|csv|jpe?g|png|gif|webp|heic)$/i;
 
-export default async function handler(req: Request): Promise<Response> {
-  if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+export default async function handler(req: VercelRequest, res: VercelResponse) {
+  if (req.method !== 'POST') return json(res, { error: 'method_not_allowed' }, 405);
 
   const ip = clientIp(req);
   if (rateLimited(ip, 5, 10 * 60 * 1000)) {
-    return json({ error: 'rate_limited' }, 429);
+    return json(res, { error: 'rate_limited' }, 429);
   }
 
-  let body: Record<string, unknown>;
-  try {
-    body = (await req.json()) as Record<string, unknown>;
-  } catch {
-    return json({ error: 'bad_request' }, 400);
-  }
+  const body: Record<string, unknown> =
+    typeof req.body === 'string'
+      ? (() => {
+          try {
+            return JSON.parse(req.body) as Record<string, unknown>;
+          } catch {
+            return {};
+          }
+        })()
+      : ((req.body ?? {}) as Record<string, unknown>);
 
   // Silently accept bot traffic so they get no signal to tune against.
-  if (looksAutomated(body)) return json({ ok: true });
+  if (looksAutomated(body)) return json(res, { ok: true });
 
   const first = clean(body.first, 80);
   const last = clean(body.last, 80);
@@ -58,11 +63,11 @@ export default async function handler(req: Request): Promise<Response> {
   if (phone.length < 5) errors.push('phone');
   if (!isEmail(email)) errors.push('email');
   if (services.length === 0) errors.push('services');
-  if (errors.length) return json({ error: 'validation', fields: errors }, 422);
+  if (errors.length) return json(res, { error: 'validation', fields: errors }, 422);
 
   // Attachments arrive base64-encoded; verify count, extension and total size.
   const raw = Array.isArray(body.files) ? (body.files as unknown[]) : [];
-  if (raw.length > MAX_FILES) return json({ error: 'too_many_files' }, 413);
+  if (raw.length > MAX_FILES) return json(res, { error: 'too_many_files' }, 413);
 
   const attachments: { filename: string; content: string }[] = [];
   let total = 0;
@@ -71,10 +76,10 @@ export default async function handler(req: Request): Promise<Response> {
     const name = clean(file.name, 120).replace(/[/\\]/g, '_');
     const content = typeof file.content === 'string' ? file.content : '';
     if (!name || !content) continue;
-    if (!ALLOWED_EXT.test(name)) return json({ error: 'file_type' }, 415);
+    if (!ALLOWED_EXT.test(name)) return json(res, { error: 'file_type' }, 415);
     total += Math.ceil((content.length * 3) / 4);
     if (total > MAX_TOTAL_ATTACHMENT_BYTES) {
-      return json({ error: 'files_too_large' }, 413);
+      return json(res, { error: 'files_too_large' }, 413);
     }
     attachments.push({ filename: name, content });
   }
@@ -107,6 +112,6 @@ export default async function handler(req: Request): Promise<Response> {
     attachments,
   });
 
-  if (!sent.ok) return json({ error: sent.detail ?? 'send_failed' }, sent.status);
-  return json({ ok: true });
+  if (!sent.ok) return json(res, { error: sent.detail ?? 'send_failed' }, sent.status);
+  return json(res, { ok: true });
 }

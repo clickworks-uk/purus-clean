@@ -5,11 +5,13 @@
  * imported by the browser bundle — the Resend key must never reach a client.
  */
 
-export const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
-  });
+import type { VercelRequest, VercelResponse } from '@vercel/node';
+
+export const json = (res: VercelResponse, body: unknown, status = 200) => {
+  res.setHeader('content-type', 'application/json');
+  res.setHeader('cache-control', 'no-store');
+  res.status(status).send(JSON.stringify(body));
+};
 
 export const isEmail = (v: unknown): v is string =>
   typeof v === 'string' &&
@@ -46,10 +48,11 @@ export function rateLimited(ip: string, max: number, windowMs: number) {
   return recent.length > max;
 }
 
-export const clientIp = (req: Request) =>
-  req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-  req.headers.get('x-real-ip') ||
-  'unknown';
+export const clientIp = (req: VercelRequest) => {
+  const fwd = req.headers['x-forwarded-for'];
+  const first = Array.isArray(fwd) ? fwd[0] : fwd;
+  return first?.split(',')[0]?.trim() || String(req.headers['x-real-ip'] ?? '') || 'unknown';
+};
 
 /** True when the submission looks automated. */
 export function looksAutomated(body: Record<string, unknown>) {
