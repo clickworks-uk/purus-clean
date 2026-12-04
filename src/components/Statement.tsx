@@ -14,8 +14,8 @@ export default function Statement() {
           something you feel.
         </h2>
         <p className="mx-auto mt-8 max-w-xl text-[0.9375rem] font-light leading-relaxed text-muted sm:text-base">
-          Insured, DBS-checked teams working to one checklist, across
-          Birmingham, Solihull, Wolverhampton and the wider West Midlands.
+          One checklist, one standard, across Birmingham, Solihull,
+          Wolverhampton and the wider West Midlands.
         </p>
       </Reveal>
 

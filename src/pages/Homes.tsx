@@ -16,7 +16,7 @@ export default function Homes() {
       <PageHeader
         eyebrow="Homes"
         title="Homes that stay immaculate"
-        lede="The same vetted team, working to a checklist you set once and can change at any time."
+        lede="The same team, working to a checklist you set once and can change at any time."
         image="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=2000&q=78"
         alt="A warm, immaculately kept living room"
       />

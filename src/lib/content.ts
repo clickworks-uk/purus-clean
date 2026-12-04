@@ -75,7 +75,7 @@ export const STRIP: { src: string; alt: string }[] = [
 export const GALLERY: { src: string; alt: string }[] = [
   { src: img('photo-1584622650111-993a426fbf0a', 900), alt: 'A spotless bathroom' },
   { src: img('photo-1522771739844-6a9f6d5f14af', 900), alt: 'A made-up bedroom after a changeover' },
-  { src: img('photo-1628177142898-93e36e4e3a50', 900), alt: 'Eco-friendly products in use' },
+  { src: img('photo-1628177142898-93e36e4e3a50', 900), alt: 'Cleaning products in use' },
   { src: img('photo-1598928506311-c55ded91a20c', 900), alt: 'A freshly cleaned living room' },
   { src: img('photo-1586023492125-27b2c045efd7', 900), alt: 'A tidy, styled corner of a room' },
   { src: img('photo-1502005229762-cf1b2da7c5d6', 900), alt: 'A bright, well-kept lounge' },
@@ -88,11 +88,11 @@ export const GALLERY: { src: string; alt: string }[] = [
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Do I need to provide products or equipment?',
-    a: 'No. Our teams arrive with everything, including eco-friendly products and our own machines. If you would rather we used something of your own, leave it out and let us know.',
+    a: 'No. Our teams arrive with everything, including products and our own machines. If you would rather we used something of your own, leave it out and let us know.',
   },
   {
     q: 'What products do you use?',
-    a: 'Eco-friendly, fragrance-light products that are safe around children and pets once dry. Tell us about any allergies or sensitivities and we will adjust what we bring.',
+    a: 'Tell us about any allergies or sensitivities when you book and we will adjust what we bring.',
   },
   {
     q: 'Will I have the same team every week?',
@@ -162,8 +162,8 @@ export const CONTACT = {
 export const LEGAL = {
   /** Registered company name, or your own name if you trade as a sole trader. */
   entityName: '',
-  /** Companies House number. Leave empty if you are a sole trader. */
-  companyNumber: '',
+  /** Companies House number. */
+  companyNumber: '16758520',
   /** Registered or trading address. */
   registeredAddress: '',
   /** ICO data protection register entry. */

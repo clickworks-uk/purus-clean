@@ -180,8 +180,8 @@ Move it to Vercel KV or Upstash if abuse becomes real.
   the same inbox the site advertises.
 - **Set the Resend variables** (see Security & compliance) or the forms stay
   in their "not connected" state.
-- **Fill in `LEGAL` in `src/lib/content.ts`** — entity name, company number,
-  registered address and ICO number. Each line is omitted from the policies
+- **Fill in `LEGAL` in `src/lib/content.ts`** — entity name, registered
+  address and ICO number. The company number (16758520) is set. Each line is omitted from the policies
   while empty, so nothing shows as a placeholder, but the privacy policy
   should name the controller and its ICO entry before you rely on it.
 - **Have a solicitor review `/privacy` and `/terms`.** They are drafts written

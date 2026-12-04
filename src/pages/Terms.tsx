@@ -111,7 +111,7 @@ export default function Terms() {
         Subject to that, we are not liable for any loss arising from your use
         of this website, including loss of profit, loss of business, or loss of
         data. Liability for cleaning work is dealt with in the terms agreed
-        when you book, and is covered by our insurance.
+        when you book.
       </P>
 
       <H2>Third-party links</H2>

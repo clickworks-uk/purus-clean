@@ -31,7 +31,7 @@ export default function Footer() {
             <Logo variant="primary" tone="white" width={220} />
             <p className="mt-9 max-w-xs text-[0.875rem] font-light leading-relaxed text-muted">
               Cleaning homes, businesses and rental properties across the West
-              Midlands. Insured, DBS-checked and eco-friendly as standard.
+              Midlands.
             </p>
           </div>
 
