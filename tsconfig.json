@@ -15,5 +15,5 @@
     "skipLibCheck": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["src", "api", "vite.config.ts"]
+  "include": ["src", "api", "netlify", "vite.config.ts"]
 }
