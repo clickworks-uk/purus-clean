@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, MessageCircle, Upload, ShieldCheck, Check } from 'lucide-react';
 import { SERVICE_NAMES, CONTACT, UPLOAD_TYPES } from '../lib/content';
 import Reveal from './Reveal';
@@ -438,9 +439,9 @@ export default function EnquiryForm() {
 
             <p className="mt-5 text-[0.75rem] font-light leading-relaxed text-muted">
               We use your details only to answer this enquiry. See our{' '}
-              <a href="/privacy" className="underline underline-offset-2 hover:text-accent">
+              <Link to="/privacy" className="underline underline-offset-2 hover:text-accent">
                 privacy policy
-              </a>
+              </Link>
               .
             </p>
           </form>

@@ -12,10 +12,9 @@ const EXPLORE = [
   { label: 'Contact', href: '/contact' },
 ];
 
-const LEGAL = [
-  { label: 'Privacy policy', href: '#' },
-  { label: 'Terms of service', href: '#' },
-  { label: 'Insurance and cover', href: '#' },
+const LEGAL_LINKS = [
+  { label: 'Privacy policy', href: '/privacy' },
+  { label: 'Terms of use', href: '/terms' },
 ];
 
 const heading = 'text-[0.625rem] uppercase tracking-[0.24em] text-muted';
@@ -56,11 +55,11 @@ export default function Footer() {
           <div className="order-4 lg:order-none">
             <p className={heading}>Legal</p>
             <ul className="mt-6 space-y-3.5">
-              {LEGAL.map((l) => (
+              {LEGAL_LINKS.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className={link}>
+                  <Link to={l.href} className={link}>
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

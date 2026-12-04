@@ -108,6 +108,8 @@ paths to `index.html` — without it, loading `/services` directly 404s.
 | `/feed` | Social feed carousel (`/reviews` redirects here) |
 | `/faqs` | All questions |
 | `/contact` | The enquiry form — where every Enquire button leads |
+| `/privacy` | Privacy policy |
+| `/terms` | Terms of use |
 
 ```
 src/
@@ -178,13 +180,20 @@ Move it to Vercel KV or Upstash if abuse becomes real.
   the same inbox the site advertises.
 - **Set the Resend variables** (see Security & compliance) or the forms stay
   in their "not connected" state.
-- **Privacy policy, terms and cookie policy** do not exist yet; the form links
-  to `/privacy`, which is not a route. Write them before launch and register
-  with the ICO.
+- **Fill in `LEGAL` in `src/lib/content.ts`** — entity name, company number,
+  registered address and ICO number. Each line is omitted from the policies
+  while empty, so nothing shows as a placeholder, but the privacy policy
+  should name the controller and its ICO entry before you rely on it.
+- **Have a solicitor review `/privacy` and `/terms`.** They are drafts written
+  against what the site actually does, not legal advice.
+- **Register with the ICO** (data protection fee, £52/yr at tier 1). Required
+  for a UK business processing personal data.
+- **Service terms** — `/terms` covers the website and enquiries only. The
+  terms for the cleaning work itself (access, cancellation, damage, the
+  guarantee) should be a separate document given to customers at booking.
 - **Bot protection** is a honeypot, a minimum render time and an IP rate
   limit, all enforced server-side. Add Cloudflare Turnstile if a visible
   challenge is wanted — it needs a site key.
-- **Footer legal links** point at `#`.
 - **Newsletter signup** emails the opt-in. If a mailing list is added, store
   the address with a timestamp and source — PECR consent must be demonstrable.
 - **Clickworks link** in the footer points at `https://clickworks.co.uk` —

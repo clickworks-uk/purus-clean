@@ -10,6 +10,8 @@ import Workplaces from './pages/Workplaces';
 import FeedPage from './pages/FeedPage';
 import Faqs from './pages/Faqs';
 import ContactPage from './pages/ContactPage';
+import Privacy from './pages/Privacy';
+import Terms from './pages/Terms';
 
 export default function App() {
   return (
@@ -36,6 +38,8 @@ export default function App() {
           <Route path="/reviews" element={<Navigate to="/feed" replace />} />
           <Route path="/faqs" element={<Faqs />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

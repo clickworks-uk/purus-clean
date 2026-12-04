@@ -152,5 +152,25 @@ export const CONTACT = {
   addressLines: [] as string[],
 };
 
+/**
+ * Legal identifiers.
+ *
+ * Each line is rendered only when filled, so an unfilled value is left off
+ * the page rather than printed as a placeholder. Fill these in before
+ * relying on the policies.
+ */
+export const LEGAL = {
+  /** Registered company name, or your own name if you trade as a sole trader. */
+  entityName: '',
+  /** Companies House number. Leave empty if you are a sole trader. */
+  companyNumber: '',
+  /** Registered or trading address. */
+  registeredAddress: '',
+  /** ICO data protection register entry. */
+  icoNumber: '',
+  /** Shown as "Last updated" on both policies. */
+  lastUpdated: '4 December 2026',
+};
+
 /** File types the enquiry form accepts. */
 export const UPLOAD_TYPES = 'PDF, DOC/DOCX, XLS/CSV, JPG/JPEG, PNG, GIF';
