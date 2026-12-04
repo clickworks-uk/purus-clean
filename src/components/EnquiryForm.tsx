@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { MapPin, Phone, Mail, Upload, ShieldCheck, Check } from 'lucide-react';
+import { MapPin, Phone, Mail, MessageCircle, Upload, ShieldCheck, Check } from 'lucide-react';
 import { SERVICE_NAMES, CONTACT, UPLOAD_TYPES } from '../lib/content';
 import Reveal from './Reveal';
 
@@ -131,41 +131,69 @@ export default function EnquiryForm() {
         </p>
 
         <ul className="mt-12 space-y-9">
-          <li className="flex gap-5">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} />
-            <div>
-              <p className="text-[0.8125rem] uppercase tracking-[0.14em] text-fg">
-                Address
-              </p>
-              <address className="mt-2 not-italic text-[0.9375rem] font-light leading-relaxed text-accent">
-                {CONTACT.addressLines.map((l) => (
-                  <span key={l} className="block">
-                    {l}
-                  </span>
-                ))}
-              </address>
-            </div>
-          </li>
+          {/* Only rendered once a trading address is supplied. */}
+          {CONTACT.addressLines.length > 0 && (
+            <li className="flex gap-5">
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} />
+              <div>
+                <p className="text-[0.8125rem] uppercase tracking-[0.14em] text-fg">
+                  Address
+                </p>
+                <address className="mt-2 not-italic text-[0.9375rem] font-light leading-relaxed text-accent">
+                  {CONTACT.addressLines.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
+                  ))}
+                </address>
+              </div>
+            </li>
+          )}
+
           <li className="flex gap-5">
             <Phone className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} />
             <div>
               <p className="text-[0.8125rem] uppercase tracking-[0.14em] text-fg">
                 Call us
               </p>
-              <p className="mt-2 text-[0.9375rem] font-light text-accent">
+              <a
+                href={`tel:${CONTACT.phoneHref}`}
+                className="mt-2 inline-block text-[0.9375rem] font-light text-accent transition-opacity hover:opacity-70"
+              >
                 {CONTACT.phone}
-              </p>
+              </a>
             </div>
           </li>
+
+          <li className="flex gap-5">
+            <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} />
+            <div>
+              <p className="text-[0.8125rem] uppercase tracking-[0.14em] text-fg">
+                WhatsApp
+              </p>
+              <a
+                href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(CONTACT.whatsappMessage)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block text-[0.9375rem] font-light text-accent transition-opacity hover:opacity-70"
+              >
+                {CONTACT.phone}
+              </a>
+            </div>
+          </li>
+
           <li className="flex gap-5">
             <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} />
             <div>
               <p className="text-[0.8125rem] uppercase tracking-[0.14em] text-fg">
                 Email
               </p>
-              <p className="mt-2 text-[0.9375rem] font-light text-accent">
+              <a
+                href={`mailto:${CONTACT.email}`}
+                className="mt-2 inline-block break-all text-[0.9375rem] font-light text-accent transition-opacity hover:opacity-70"
+              >
                 {CONTACT.email}
-              </p>
+              </a>
             </div>
           </li>
         </ul>

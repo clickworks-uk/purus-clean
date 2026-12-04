@@ -148,7 +148,7 @@ They send through **Resend** and need three environment variables in Vercel:
 | Variable | Example |
 | --- | --- |
 | `RESEND_API_KEY` | `re_...` |
-| `ENQUIRY_TO_EMAIL` | where enquiries land |
+| `ENQUIRY_TO_EMAIL` | `hello@getpurusclean.com` |
 | `ENQUIRY_FROM_EMAIL` | a verified sender on your domain |
 
 Set them as **server-side** variables. Anything prefixed `VITE_` is inlined
@@ -163,16 +163,17 @@ Move it to Vercel KV or Upstash if abuse becomes real.
 
 ## Before going live
 
-- **Contact details are placeholders.** `CONTACT.addressLines`, `.phone` and
-  `.email` in `src/lib/content.ts` literally read "Add your address" etc.
+- **No trading address yet.** `CONTACT.addressLines` is empty, so the address
+  block on the contact page is hidden rather than showing placeholder text.
+  Fill it in to bring the block back.
 - **Google reviews are placeholders.** `GOOGLE_REVIEWS` holds four sample
   entries that say so on screen. Replace with genuine reviews from the Google
   Business Profile — publishing invented reviews breaches the brand
   guidelines and is unlawful in the UK.
 - **Social feed is placeholder.** `SOCIAL_POSTS` is stock imagery with made-up
   captions, not a live feed. Wire it to the real accounts or swap the content.
-- **WhatsApp number is a placeholder** (`440000000000`), so the floating
-  button goes nowhere until `CONTACT.whatsappNumber` is set.
+- **Set `ENQUIRY_TO_EMAIL` to `hello@getpurusclean.com`** so enquiries land in
+  the same inbox the site advertises.
 - **Set the Resend variables** (see Security & compliance) or the forms stay
   in their "not connected" state.
 - **Privacy policy, terms and cookie policy** do not exist yet; the form links

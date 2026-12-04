@@ -180,14 +180,19 @@ export const CONTACT = {
   areaLong: 'Homes, businesses and rental properties across the West Midlands',
   areaShort: 'West Midlands',
   tagline: 'Cleaning solutions',
-  /** PLACEHOLDER — swap for the real sales WhatsApp number (digits only,
-   *  international format, no plus sign). */
-  whatsappNumber: '440000000000',
+  /** wa.me wants digits only: country code, no leading zero, no plus. */
+  whatsappNumber: '447888000718',
   whatsappMessage: 'Hi Purus Clean, I would like a quote for a clean.',
-  /* PLACEHOLDERS — replace with the real Purus Clean details before launch. */
-  addressLines: ['Add your address', 'West Midlands', 'Postcode'],
-  phone: 'Add your phone number',
-  email: 'Add your email address',
+  /** Shown to the reader. */
+  phone: '+44 7888 000718',
+  /** tel: target — no spaces. */
+  phoneHref: '+447888000718',
+  email: 'hello@getpurusclean.com',
+  /**
+   * No trading address supplied yet. The block is hidden while this is
+   * empty rather than showing placeholder text on a live page.
+   */
+  addressLines: [] as string[],
 };
 
 /** File types the enquiry form accepts. */

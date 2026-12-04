@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
 import Newsletter from './Newsletter';
+import { CONTACT } from '../lib/content';
 
 const EXPLORE = [
   { label: 'Services', href: '/services' },
@@ -74,7 +75,19 @@ export default function Footer() {
             <p className={heading}>Contact</p>
             <ul className="mt-6 space-y-3.5 text-[0.875rem] font-light text-muted">
               <li>West Midlands, United Kingdom</li>
-              <li>Seven days a week</li>
+              <li>
+                <a href={`tel:${CONTACT.phoneHref}`} className="transition-colors hover:text-accent">
+                  {CONTACT.phone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="break-all transition-colors hover:text-accent"
+                >
+                  {CONTACT.email}
+                </a>
+              </li>
               <li>
                 <Link to="/contact" className="transition-colors hover:text-accent">
                   Send an enquiry
