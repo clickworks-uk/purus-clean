@@ -105,7 +105,7 @@ paths to `index.html` — without it, loading `/services` directly 404s.
 | `/services` | Masthead, service tiles, Google reviews carousel |
 | `/homes` | Masthead, what's covered, gallery, enquire |
 | `/workplaces` | Masthead, what's covered, imagery, enquire |
-| `/reviews` | Google reviews carousel, then the social feed carousel |
+| `/feed` | Social feed carousel (`/reviews` redirects here) |
 | `/faqs` | All questions |
 | `/contact` | The enquiry form — where every Enquire button leads |
 
@@ -117,7 +117,7 @@ src/
   App.tsx             routes
 ```
 
-`ServiceTiles`, `Reviews` and `Faq` take a `headless` prop so they can drop
+`ServiceTiles`, `SocialFeed` and `Faq` take a `headless` prop so they can drop
 their own heading when the page already has a masthead.
 
 ## Security & compliance
@@ -166,10 +166,12 @@ Move it to Vercel KV or Upstash if abuse becomes real.
 - **No trading address yet.** `CONTACT.addressLines` is empty, so the address
   block on the contact page is hidden rather than showing placeholder text.
   Fill it in to bring the block back.
-- **Google reviews are placeholders.** `GOOGLE_REVIEWS` holds four sample
-  entries that say so on screen. Replace with genuine reviews from the Google
-  Business Profile — publishing invented reviews breaches the brand
-  guidelines and is unlawful in the UK.
+- **Google reviews are removed for now.** The carousel and its placeholder
+  data were taken out rather than ship invented reviews, which breach the
+  brand guidelines and are unlawful in the UK. To bring it back with real
+  reviews, restore `src/components/Reviews.tsx` and `GOOGLE_REVIEWS` from
+  commit `0585766` and re-add `<Reviews />` to `Home`, `Services` and a
+  reviews page.
 - **Social feed is placeholder.** `SOCIAL_POSTS` is stock imagery with made-up
   captions, not a live feed. Wire it to the real accounts or swap the content.
 - **Set `ENQUIRY_TO_EMAIL` to `hello@getpurusclean.com`** so enquiries land in

@@ -3,7 +3,6 @@ import Statement from '../components/Statement';
 import ServiceTiles from '../components/ServiceTiles';
 import Showcase from '../components/Showcase';
 import Gallery from '../components/Gallery';
-import Reviews from '../components/Reviews';
 
 const img = (id: string) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=2000&q=78`;
@@ -40,8 +39,6 @@ export default function Home() {
         ctaHref="/workplaces"
         side="right"
       />
-
-      <Reviews />
     </>
   );
 }

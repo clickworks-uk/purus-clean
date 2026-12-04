@@ -10,7 +10,7 @@ const LINKS = [
   { to: '/services', label: 'Services' },
   { to: '/homes', label: 'Homes' },
   { to: '/workplaces', label: 'Workplaces' },
-  { to: '/reviews', label: 'Reviews' },
+  { to: '/feed', label: 'Our feed' },
   { to: '/faqs', label: 'FAQs' },
   { to: '/contact', label: 'Contact' },
 ];

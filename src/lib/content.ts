@@ -117,49 +117,6 @@ export const FAQS: { q: string; a: string }[] = [
 ];
 
 /* ---------------------------------------------------------------- *
- * Google reviews
- *
- * PLACEHOLDER CONTENT — these are not real customer reviews. Replace
- * every entry with genuine reviews from the Purus Clean Google Business
- * Profile before this site goes live. Publishing invented reviews is
- * both against the brand guidelines and unlawful in the UK.
- * ---------------------------------------------------------------- */
-
-export interface Review {
-  quote: string;
-  name: string;
-  meta: string;
-  stars: number;
-}
-
-export const GOOGLE_REVIEWS: Review[] = [
-  {
-    quote: 'Placeholder review. Replace with a genuine Google review before launch.',
-    name: 'Sample reviewer',
-    meta: 'Google review · placeholder',
-    stars: 5,
-  },
-  {
-    quote: 'Placeholder review. Replace with a genuine Google review before launch.',
-    name: 'Sample reviewer',
-    meta: 'Google review · placeholder',
-    stars: 5,
-  },
-  {
-    quote: 'Placeholder review. Replace with a genuine Google review before launch.',
-    name: 'Sample reviewer',
-    meta: 'Google review · placeholder',
-    stars: 5,
-  },
-  {
-    quote: 'Placeholder review. Replace with a genuine Google review before launch.',
-    name: 'Sample reviewer',
-    meta: 'Google review · placeholder',
-    stars: 5,
-  },
-];
-
-/* ---------------------------------------------------------------- *
  * Contact
  * ---------------------------------------------------------------- */
 

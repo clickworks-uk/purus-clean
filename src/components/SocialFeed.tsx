@@ -13,7 +13,12 @@ const GLYPH: Record<string, string> = {
     'M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.1v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 1 1 .77-5.06v-3.2a5.7 5.7 0 0 0-.77-.05A5.72 5.72 0 1 0 15.57 15.4V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.27-1.48Z',
 };
 
-export default function SocialFeed() {
+interface Props {
+  /** Hide the heading block when the page already has a masthead. */
+  headless?: boolean;
+}
+
+export default function SocialFeed({ headless = false }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
 
@@ -61,8 +66,10 @@ export default function SocialFeed() {
       <div className="mx-auto w-full max-w-[1400px] px-6 sm:px-10">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow">Follow us</p>
-            <h2 className="mt-5 text-[1.75rem] sm:text-[2.25rem]">From our feed</h2>
+            {!headless && <p className="eyebrow">Follow us</p>}
+            <h2 className={`text-[1.75rem] sm:text-[2.25rem] ${headless ? '' : 'mt-5'}`}>
+              From our feed
+            </h2>
           </div>
           <div className="flex gap-3">
             <button

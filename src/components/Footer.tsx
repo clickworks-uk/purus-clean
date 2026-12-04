@@ -7,7 +7,7 @@ const EXPLORE = [
   { label: 'Services', href: '/services' },
   { label: 'Homes', href: '/homes' },
   { label: 'Workplaces', href: '/workplaces' },
-  { label: 'Reviews', href: '/reviews' },
+  { label: 'Our feed', href: '/feed' },
   { label: 'FAQs', href: '/faqs' },
   { label: 'Contact', href: '/contact' },
 ];

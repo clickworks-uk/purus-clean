@@ -7,7 +7,7 @@ import Home from './pages/Home';
 import Services from './pages/Services';
 import Homes from './pages/Homes';
 import Workplaces from './pages/Workplaces';
-import ReviewsPage from './pages/ReviewsPage';
+import FeedPage from './pages/FeedPage';
 import Faqs from './pages/Faqs';
 import ContactPage from './pages/ContactPage';
 
@@ -31,7 +31,9 @@ export default function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/homes" element={<Homes />} />
           <Route path="/workplaces" element={<Workplaces />} />
-          <Route path="/reviews" element={<ReviewsPage />} />
+          <Route path="/feed" element={<FeedPage />} />
+          {/* The Google reviews carousel is out for now; keep the old path alive. */}
+          <Route path="/reviews" element={<Navigate to="/feed" replace />} />
           <Route path="/faqs" element={<Faqs />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

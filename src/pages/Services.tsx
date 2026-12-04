@@ -1,6 +1,5 @@
 import PageHeader from '../components/PageHeader';
 import ServiceTiles from '../components/ServiceTiles';
-import Reviews from '../components/Reviews';
 
 export default function Services() {
   return (
@@ -13,7 +12,6 @@ export default function Services() {
         alt="A bright, freshly cleaned living space"
       />
       <ServiceTiles headless />
-      <Reviews />
     </>
   );
 }
