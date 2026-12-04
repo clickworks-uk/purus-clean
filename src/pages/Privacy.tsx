@@ -112,7 +112,7 @@ export default function Privacy() {
       </P>
       <UL>
         <LI>
-          <strong className="font-normal text-fg">Vercel</strong> — hosts the
+          <strong className="font-normal text-fg">Netlify</strong> — hosts the
           website and runs the form endpoints.
         </LI>
         <LI>
