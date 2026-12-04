@@ -161,11 +161,11 @@ export const CONTACT = {
  */
 export const LEGAL = {
   /** Registered company name, or your own name if you trade as a sole trader. */
-  entityName: '',
+  entityName: 'PURUS CLEAN LTD',
   /** Companies House number. */
   companyNumber: '16758520',
   /** Registered or trading address. */
-  registeredAddress: '',
+  registeredAddress: '8 Victoria Avenue, Halesowen, England, B62 9BL',
   /** ICO data protection register entry. */
   icoNumber: '',
   /** Shown as "Last updated" on both policies. */
