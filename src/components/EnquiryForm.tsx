@@ -9,6 +9,21 @@ const ACCEPT =
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
+/** Human-readable enquiry, for handing off to WhatsApp or a mail client. */
+const summarise = (f: {
+  first: string; last: string; phone: string; email: string;
+  services: string[]; message: string;
+}) =>
+  [
+    `Enquiry from ${f.first} ${f.last}`.trim(),
+    `Phone: ${f.phone}`,
+    `Email: ${f.email}`,
+    f.services.length ? `Services: ${f.services.join(', ')}` : '',
+    f.message ? `\nDetails:\n${f.message}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
 /** Read a File as the bare base64 payload Resend expects. */
 const toBase64 = (file: File) =>
   new Promise<string>((resolve, reject) => {
@@ -23,6 +38,8 @@ const MAX_TOTAL_BYTES = 2.5 * 1024 * 1024;
 export default function EnquiryForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [problem, setProblem] = useState('');
+  /** True when we could not deliver, so the visitor is offered a direct route. */
+  const [handoff, setHandoff] = useState(false);
   const [touched, setTouched] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
   const [dragging, setDragging] = useState(false);
@@ -52,6 +69,7 @@ export default function EnquiryForm() {
     e.preventDefault();
     setTouched(true);
     setProblem('');
+    setHandoff(false);
     if (!ok || status === 'sending') return;
 
     const total = files.reduce((n, f) => n + f.size, 0);
@@ -85,20 +103,27 @@ export default function EnquiryForm() {
 
       const data = await res.json().catch(() => ({}) as { error?: string });
       setStatus('error');
+      // These mean the message did not reach us at all, so offer a direct route.
+      setHandoff(
+        data.error === 'not_configured' ||
+          data.error === 'mail_failed' ||
+          res.status >= 500,
+      );
       setProblem(
         data.error === 'not_configured'
-          ? 'Our enquiry form is not connected yet. Please message us on WhatsApp and we will come straight back to you.'
+          ? 'We cannot send this from the website just yet. Send the same details straight to us below — it is already filled in.'
           : data.error === 'rate_limited'
             ? 'That is a few attempts in a short time. Please try again in a little while.'
             : data.error === 'files_too_large' || data.error === 'too_many_files'
               ? 'Those attachments are too large. Please remove one and try again.'
               : data.error === 'file_type'
                 ? 'One of those file types is not accepted. Please check the list above.'
-                : 'Something went wrong sending that. Please try again, or message us on WhatsApp.',
+                : 'Something went wrong sending that. Send the same details straight to us below, or try again.',
       );
     } catch {
       setStatus('error');
-      setProblem('We could not reach the server. Please check your connection, or message us on WhatsApp.');
+      setHandoff(true);
+      setProblem('We could not reach the server. Send the same details straight to us below, or check your connection and try again.');
     }
   };
 
@@ -217,6 +242,7 @@ export default function EnquiryForm() {
                 setStatus('idle');
                 setTouched(false);
                 setProblem('');
+                setHandoff(false);
                 setFiles([]);
                 setForm({ first: '', last: '', phone: '', email: '', services: [], message: '' });
               }}
@@ -435,6 +461,35 @@ export default function EnquiryForm() {
               >
                 {problem}
               </p>
+            )}
+
+            {handoff && (
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <a
+                  href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(summarise(form))}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn justify-center"
+                >
+                  <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
+                  Send on WhatsApp
+                </a>
+                <a
+                  href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
+                    `Enquiry from ${form.first} ${form.last}`.trim(),
+                  )}&body=${encodeURIComponent(summarise(form))}`}
+                  className="btn-ghost justify-center"
+                >
+                  <Mail className="h-4 w-4" strokeWidth={1.6} />
+                  Send by email
+                </a>
+                {files.length > 0 && (
+                  <p className="text-[0.75rem] font-light leading-relaxed text-muted sm:col-span-2">
+                    Your {files.length === 1 ? 'file' : 'files'} cannot be carried over this way —
+                    please attach {files.length === 1 ? 'it' : 'them'} to the message that opens.
+                  </p>
+                )}
+              </div>
             )}
 
             <p className="mt-5 text-[0.75rem] font-light leading-relaxed text-muted">
