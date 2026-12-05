@@ -9,6 +9,25 @@ const ACCEPT =
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
+/** Human-readable enquiry, for handing off to WhatsApp or a mail client. */
+const summarise = (f: {
+  first: string; last: string; phone: string; email: string;
+  services: string[]; message: string;
+}) =>
+  [
+    `Enquiry from ${f.first} ${f.last}`.trim(),
+    `Phone: ${f.phone}`,
+    `Email: ${f.email}`,
+    f.services.length
+      ? `Services: ${f.services
+          .map((id) => SERVICE_NAMES.find((s) => s.id === id)?.name ?? id)
+          .join(', ')}`
+      : '',
+    f.message ? `\nDetails:\n${f.message}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
 /** Read a File as the bare base64 payload Resend expects. */
 const toBase64 = (file: File) =>
   new Promise<string>((resolve, reject) => {
@@ -18,11 +37,50 @@ const toBase64 = (file: File) =>
     reader.readAsDataURL(file);
   });
 
-const MAX_TOTAL_BYTES = 2.5 * 1024 * 1024;
+const MAX_TOTAL_BYTES = 3.5 * 1024 * 1024;
+
+/**
+ * Phone photos are routinely 3-8 MB, which would bounce off the size limit.
+ * Downscale anything large to 1600px and re-encode as JPEG so a customer can
+ * just attach the picture they already took.
+ */
+const shrinkImage = (file: File) =>
+  new Promise<File>((resolve) => {
+    if (!file.type.startsWith('image/') || file.size < 600 * 1024) return resolve(file);
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return resolve(file);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(
+        (blob) => {
+          // Keep the original if re-encoding did not actually help.
+          if (!blob || blob.size >= file.size) return resolve(file);
+          const name = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+          resolve(new File([blob], name, { type: 'image/jpeg' }));
+        },
+        'image/jpeg',
+        0.82,
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(file);
+    };
+    img.src = url;
+  });
 
 export default function EnquiryForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [problem, setProblem] = useState('');
+  /** True when we could not deliver, so the visitor is offered a direct route. */
+  const [handoff, setHandoff] = useState(false);
   const [touched, setTouched] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
   const [dragging, setDragging] = useState(false);
@@ -52,19 +110,24 @@ export default function EnquiryForm() {
     e.preventDefault();
     setTouched(true);
     setProblem('');
+    setHandoff(false);
     if (!ok || status === 'sending') return;
-
-    const total = files.reduce((n, f) => n + f.size, 0);
-    if (total > MAX_TOTAL_BYTES) {
-      setStatus('error');
-      setProblem('Those attachments are over 2.5 MB in total. Please remove one and try again.');
-      return;
-    }
 
     setStatus('sending');
     try {
+      const ready = await Promise.all(files.map(shrinkImage));
+
+      const total = ready.reduce((n, f) => n + f.size, 0);
+      if (total > MAX_TOTAL_BYTES) {
+        setStatus('error');
+        setProblem(
+          'Those attachments come to more than 3.5 MB even after compressing. Please remove one and try again.',
+        );
+        return;
+      }
+
       const encoded = await Promise.all(
-        files.map(async (f) => ({ name: f.name, content: await toBase64(f) })),
+        ready.map(async (f) => ({ name: f.name, content: await toBase64(f) })),
       );
 
       const res = await fetch('/api/enquiry', {
@@ -85,20 +148,28 @@ export default function EnquiryForm() {
 
       const data = await res.json().catch(() => ({}) as { error?: string });
       setStatus('error');
+      // Anything the visitor cannot fix themselves means the enquiry did not
+      // reach us, so offer a direct route rather than a dead end.
+      setHandoff(
+        !['rate_limited', 'validation', 'files_too_large', 'too_many_files', 'file_type'].includes(
+          String(data.error),
+        ),
+      );
       setProblem(
         data.error === 'not_configured'
-          ? 'Our enquiry form is not connected yet. Please message us on WhatsApp and we will come straight back to you.'
+          ? 'We cannot send this from the website just yet. Send the same details straight to us below — it is already filled in.'
           : data.error === 'rate_limited'
             ? 'That is a few attempts in a short time. Please try again in a little while.'
             : data.error === 'files_too_large' || data.error === 'too_many_files'
               ? 'Those attachments are too large. Please remove one and try again.'
               : data.error === 'file_type'
                 ? 'One of those file types is not accepted. Please check the list above.'
-                : 'Something went wrong sending that. Please try again, or message us on WhatsApp.',
+                : 'Something went wrong sending that. Send the same details straight to us below, or try again.',
       );
     } catch {
       setStatus('error');
-      setProblem('We could not reach the server. Please check your connection, or message us on WhatsApp.');
+      setHandoff(true);
+      setProblem('We could not reach the server. Send the same details straight to us below, or check your connection and try again.');
     }
   };
 
@@ -217,6 +288,7 @@ export default function EnquiryForm() {
                 setStatus('idle');
                 setTouched(false);
                 setProblem('');
+                setHandoff(false);
                 setFiles([]);
                 setForm({ first: '', last: '', phone: '', email: '', services: [], message: '' });
               }}
@@ -435,6 +507,35 @@ export default function EnquiryForm() {
               >
                 {problem}
               </p>
+            )}
+
+            {handoff && (
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <a
+                  href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(summarise(form))}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn justify-center"
+                >
+                  <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
+                  Send on WhatsApp
+                </a>
+                <a
+                  href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
+                    `Enquiry from ${form.first} ${form.last}`.trim(),
+                  )}&body=${encodeURIComponent(summarise(form))}`}
+                  className="btn-ghost justify-center"
+                >
+                  <Mail className="h-4 w-4" strokeWidth={1.6} />
+                  Send by email
+                </a>
+                {files.length > 0 && (
+                  <p className="text-[0.75rem] font-light leading-relaxed text-muted sm:col-span-2">
+                    Your {files.length === 1 ? 'file' : 'files'} cannot be carried over this way —
+                    please attach {files.length === 1 ? 'it' : 'them'} to the message that opens.
+                  </p>
+                )}
+              </div>
             )}
 
             <p className="mt-5 text-[0.75rem] font-light leading-relaxed text-muted">

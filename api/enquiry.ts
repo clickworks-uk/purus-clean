@@ -6,6 +6,7 @@ import {
   isEmail,
   json,
   looksAutomated,
+  submittedFast,
   rateLimited,
   sendMail,
 } from './_lib.js';
@@ -19,7 +20,9 @@ const SERVICES: Record<string, string> = {
 };
 
 /** Vercel caps the request body at 4.5 MB; stay well inside it. */
-const MAX_TOTAL_ATTACHMENT_BYTES = 2.5 * 1024 * 1024; // ~3.4 MB base64, inside Vercel's 4.5 MB body limit
+// ~4.7 MB once base64-encoded, inside the 6 MB function body limit. The form
+// also downscales photos in the browser, so phone pictures fit comfortably.
+const MAX_TOTAL_ATTACHMENT_BYTES = 3.5 * 1024 * 1024;
 const MAX_FILES = 6;
 const ALLOWED_EXT =
   /\.(pdf|docx?|xlsx?|csv|jpe?g|png|gif|webp|heic)$/i;
@@ -105,8 +108,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         .join('')}
     </table>`;
 
+  const fast = submittedFast(body);
+
   const sent = await sendMail({
-    subject: `Enquiry — ${first} ${last}`,
+    subject: `Enquiry — ${first} ${last}${fast ? ' (submitted very fast — check it is genuine)' : ''}`,
     html,
     replyTo: email,
     attachments,

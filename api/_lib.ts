@@ -56,9 +56,17 @@ export const clientIp = (req: VercelRequest) => {
 
 /** True when the submission looks automated. */
 export function looksAutomated(body: Record<string, unknown>) {
-  // Honeypot field, hidden from people.
-  if (clean(body.company)) return true;
-  // Submitted implausibly fast after the form rendered.
+  // The honeypot is hidden from people, so only a bot fills it. This is the
+  // one signal we silently discard on.
+  return Boolean(clean(body.company));
+}
+
+/**
+ * Implausibly fast submissions are flagged in the email, never discarded.
+ * Browser autofill can complete this form in well under a second, and losing
+ * a real customer's enquiry is far costlier than reading one spam message.
+ */
+export function submittedFast(body: Record<string, unknown>) {
   const elapsed = Number(body.elapsedMs);
   return Number.isFinite(elapsed) && elapsed < 2000;
 }
