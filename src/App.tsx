@@ -3,6 +3,7 @@ import Nav from './components/Nav';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import ScrollToTop from './components/ScrollToTop';
+import { useSeo } from './lib/seo';
 import Home from './pages/Home';
 import Services from './pages/Services';
 import Homes from './pages/Homes';
@@ -14,6 +15,8 @@ import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 
 export default function App() {
+  useSeo();
+
   return (
     <>
       <ScrollToTop />
