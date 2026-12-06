@@ -122,7 +122,7 @@ export default function SocialFeed({ headless = false }: Props) {
           ))}
         </div>
 
-        <div className="mt-6 flex justify-center gap-2">
+        <div className="mt-6 flex justify-center">
           {SOCIAL_POSTS.map((_, i) => (
             <button
               key={i}
@@ -132,10 +132,14 @@ export default function SocialFeed({ headless = false }: Props) {
                 scrollTo(i);
               }}
               aria-label={`Go to post ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-700 ${
-                i === index ? 'w-7 bg-accent' : 'w-1.5 bg-white/25 hover:bg-white/50'
-              }`}
-            />
+              className="group flex h-6 items-center justify-center px-[9px]"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-700 ${
+                  i === index ? 'w-7 bg-accent' : 'w-1.5 bg-white/25 group-hover:bg-white/50'
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

@@ -230,7 +230,7 @@ export default function EnquiryForm() {
               </p>
               <a
                 href={`tel:${CONTACT.phoneHref}`}
-                className="mt-2 inline-block text-[0.9375rem] font-light text-accent transition-opacity hover:opacity-70"
+                className="mt-2 inline-block py-0.5 -my-0.5 text-[0.9375rem] font-light text-accent transition-opacity hover:opacity-70"
               >
                 {CONTACT.phone}
               </a>
@@ -247,7 +247,7 @@ export default function EnquiryForm() {
                 href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(CONTACT.whatsappMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-block text-[0.9375rem] font-light text-accent transition-opacity hover:opacity-70"
+                className="mt-2 inline-block py-0.5 -my-0.5 text-[0.9375rem] font-light text-accent transition-opacity hover:opacity-70"
               >
                 {CONTACT.phone}
               </a>
@@ -262,7 +262,7 @@ export default function EnquiryForm() {
               </p>
               <a
                 href={`mailto:${CONTACT.email}`}
-                className="mt-2 inline-block break-all text-[0.9375rem] font-light text-accent transition-opacity hover:opacity-70"
+                className="mt-2 inline-block break-all py-0.5 -my-0.5 text-[0.9375rem] font-light text-accent transition-opacity hover:opacity-70"
               >
                 {CONTACT.email}
               </a>

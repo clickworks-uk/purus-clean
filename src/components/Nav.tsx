@@ -67,7 +67,7 @@ export default function Nav() {
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
-              className="text-fg transition-colors hover:text-accent"
+              className="-my-2 -mr-2 p-2 text-fg transition-colors hover:text-accent"
             >
               {open ? <X className="h-5 w-5" strokeWidth={1.4} /> : <Menu className="h-5 w-5" strokeWidth={1.4} />}
             </button>

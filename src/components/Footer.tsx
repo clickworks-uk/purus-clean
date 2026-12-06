@@ -19,7 +19,7 @@ const LEGAL_LINKS = [
 
 const heading = 'text-[0.625rem] uppercase tracking-[0.24em] text-muted';
 const link =
-  'text-[0.875rem] font-light text-muted transition-colors duration-700 hover:text-accent';
+  'inline-block py-1 -my-1 text-[0.875rem] font-light text-muted transition-colors duration-700 hover:text-accent';
 
 export default function Footer() {
   return (
