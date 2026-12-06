@@ -1,5 +1,5 @@
 import Reveal from './Reveal';
-import { STRIP } from '../lib/content';
+import { STRIP, srcSet } from '../lib/content';
 
 /**
  * The quote sat on a large empty black field. A full-bleed filmstrip under
@@ -25,6 +25,8 @@ export default function Statement() {
             <div key={s.src} className="group relative overflow-hidden">
               <img
                 src={s.src}
+                srcSet={srcSet(s.src)}
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 alt={s.alt}
                 className="tile-img h-44 w-full object-cover sm:h-64 lg:h-80"
                 loading="lazy"

@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { SERVICE_TILES } from '../lib/content';
+import { SERVICE_TILES, srcSet } from '../lib/content';
 import { Section, SectionHeader } from './Section';
 import Reveal from './Reveal';
 
@@ -35,6 +35,8 @@ export default function ServiceTiles({ headless = false }: Props) {
               <div className={`relative ${s.wide ? 'h-72 sm:h-80' : 'h-64 sm:h-72'}`}>
                 <img
                   src={s.image}
+                  srcSet={srcSet(s.image)}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
                   alt=""
                   className="tile-img h-full w-full object-cover"
                   loading="lazy"

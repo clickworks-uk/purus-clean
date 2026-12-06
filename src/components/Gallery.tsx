@@ -1,4 +1,4 @@
-import { GALLERY } from '../lib/content';
+import { GALLERY, srcSet } from '../lib/content';
 import Reveal from './Reveal';
 
 /**
@@ -27,6 +27,8 @@ export default function Gallery() {
               <div className="group relative h-full overflow-hidden">
                 <img
                   src={g.src}
+                  srcSet={srcSet(g.src)}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   alt={g.alt}
                   className={`tile-img w-full object-cover ${
                     i === 0 || i === 3 ? 'h-56 lg:h-full lg:min-h-[28rem]' : 'h-56 lg:h-56'

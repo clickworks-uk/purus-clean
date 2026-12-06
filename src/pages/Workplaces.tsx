@@ -1,5 +1,6 @@
 import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
+import { srcSet } from '../lib/content';
 import { Link } from 'react-router-dom';
 
 const POINTS = [
@@ -46,7 +47,14 @@ export default function Workplaces() {
           {IMAGES.map((im, i) => (
             <Reveal key={im.src} delay={i * 0.07}>
               <div className="group overflow-hidden">
-                <img src={im.src} alt={im.alt} className="tile-img h-64 w-full object-cover lg:h-80" loading="lazy" />
+                <img
+                  src={im.src}
+                  srcSet={srcSet(im.src)}
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  alt={im.alt}
+                  className="tile-img h-64 w-full object-cover lg:h-80"
+                  loading="lazy"
+                />
               </div>
             </Reveal>
           ))}

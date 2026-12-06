@@ -1,4 +1,5 @@
 import Reveal from './Reveal';
+import { srcSet } from '../lib/content';
 
 interface Props {
   eyebrow: string;
@@ -14,7 +15,14 @@ export default function PageHeader({ eyebrow, title, lede, image, alt = '' }: Pr
     <section className="relative flex min-h-[58vh] w-full items-center overflow-hidden bg-ink px-6 pb-20 pt-36 sm:px-10 lg:min-h-[62vh]">
       {image && (
         <>
-          <img src={image} alt={alt} className="absolute inset-0 h-full w-full object-cover" loading="eager" />
+          <img
+            src={image}
+            srcSet={srcSet(image)}
+            sizes="100vw"
+            alt={alt}
+            className="absolute inset-0 h-full w-full object-cover"
+            loading="eager"
+          />
           <div aria-hidden className="absolute inset-0 bg-ink/35" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/40" />
         </>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
+import { srcSet } from '../lib/content';
 
 interface Props {
   id?: string;
@@ -27,7 +28,14 @@ export default function Showcase({
 }: Props) {
   return (
     <section id={id} className="relative w-full overflow-hidden">
-      <img src={image} alt={alt} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+      <img
+        src={image}
+        srcSet={srcSet(image)}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        alt={alt}
+        className="absolute inset-0 h-full w-full object-cover"
+        loading="lazy"
+      />
       <div aria-hidden className="absolute inset-0 bg-ink/25" />
       <div
         aria-hidden

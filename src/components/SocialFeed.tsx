@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { SOCIAL_POSTS } from '../lib/content';
+import { SOCIAL_POSTS, srcSet } from '../lib/content';
 import Reveal from './Reveal';
 
 /* lucide no longer ships brand marks, so these are inline. */
@@ -105,6 +105,8 @@ export default function SocialFeed({ headless = false }: Props) {
               <div className="relative overflow-hidden">
                 <img
                   src={post.src}
+                  srcSet={srcSet(post.src)}
+                  sizes="(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 78vw"
                   alt=""
                   className="tile-img h-64 w-full object-cover lg:h-72"
                   loading="lazy"

@@ -1,6 +1,16 @@
 const img = (id: string, w = 1200) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
 
+/**
+ * Unsplash resizes on request, so hand the browser a ladder of widths and let
+ * it choose one that suits the viewport and pixel density, rather than always
+ * pulling the full-size file. Pair it with a `sizes` hint at each call site.
+ */
+const SRCSET_WIDTHS = [480, 768, 1024, 1400, 2000];
+
+export const srcSet = (url: string) =>
+  SRCSET_WIDTHS.map((w) => `${url.replace(/([?&])w=\d+/, `$1w=${w}`)} ${w}w`).join(', ');
+
 /* ---------------------------------------------------------------- *
  * Services
  *

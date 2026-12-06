@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { EASE, SPEED } from '../lib/motion';
+import { srcSet } from '../lib/content';
 import { Link } from 'react-router-dom';
 
 const HERO =
@@ -23,6 +24,8 @@ export default function Hero() {
     >
       <img
         src={HERO}
+        srcSet={srcSet(HERO)}
+        sizes="100vw"
         alt="A bright, freshly cleaned living space"
         className="absolute inset-0 h-full w-full object-cover"
         loading="eager"
