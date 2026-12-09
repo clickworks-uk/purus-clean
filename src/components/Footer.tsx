@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import TrustpilotReviewCollector from './TrustpilotReviewCollector';
 import Logo from './Logo';
 import Newsletter from './Newsletter';
 import { CONTACT } from '../lib/content';
@@ -120,7 +121,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-line pt-8">
+        <div className="mt-16 border-t border-line pt-10">
+          <TrustpilotReviewCollector className="mx-auto max-w-sm" />
+        </div>
+
+        <div className="mt-10 border-t border-line pt-8">
           <p className="text-[0.8125rem] font-light text-muted">
             © {new Date().getFullYear()} Purus Clean. All rights reserved.
           </p>

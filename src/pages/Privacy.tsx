@@ -81,6 +81,15 @@ export default function Privacy() {
         IP address in order to deliver the image. Fonts are served from our own
         domain, so no font provider sees your visit.
       </P>
+      <P>
+        The footer carries a Trustpilot &ldquo;Review us&rdquo; button, which
+        Trustpilot loads from its own servers and displays in a frame. Trustpilot
+        therefore receives your IP address and the address of the page you are
+        on. We have checked that it sets no cookies and stores nothing in your
+        browser. If you follow it through to leave a review, anything you do on
+        Trustpilot is covered by Trustpilot&apos;s own privacy policy, not this
+        one.
+      </P>
 
       <H2>Why we use it, and our lawful basis</H2>
       <UL>
@@ -122,6 +131,11 @@ export default function Privacy() {
         <LI>
           <strong className="font-normal text-fg">Unsplash</strong> — serves
           the photography, and so receives your IP address.
+        </LI>
+        <LI>
+          <strong className="font-normal text-fg">Trustpilot</strong> — provides
+          the review button in the footer, and so receives your IP address and
+          the page you are viewing.
         </LI>
         <LI>
           <strong className="font-normal text-fg">Meta</strong> — if you choose
